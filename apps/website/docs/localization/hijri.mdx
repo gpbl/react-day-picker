@@ -40,6 +40,18 @@ import { DayPicker, enUS } from "@daypicker/hijri";
   <Examples.HijriEn />
 </BrowserWindow>
 
+### Display a selected date
+
+When displaying a selected date outside the picker, use `getDateLib` to format it the same way as the calendar grid. For example, the grid shows August 11, 2029 as **1 Rabi II 1451**, while the browser’s Umm al-Qura calendar may show the same date as **30 Rabi I 1451**. Formatting with `getDateLib` keeps the displayed date consistent with the day the user selected.
+
+```tsx
+import { arSA, getDateLib } from "@daypicker/hijri";
+
+const dateLib = getDateLib({ locale: arSA, numerals: "arab" });
+const selectedDate = new Date(2029, 7, 11);
+const label = dateLib.format(selectedDate, "PPPP");
+```
+
 :::note
 
 The Hijri build uses Umm al-Qura conversion tables with a supported Gregorian range of `1924-08-01` to `2077-11-16`. Out-of-range date props are clamped to this interval.

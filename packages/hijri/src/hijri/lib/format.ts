@@ -22,11 +22,54 @@ const formatWithUmmAlQura = (
   options: Intl.DateTimeFormatOptions,
 ): string | undefined => {
   try {
-    return new Intl.DateTimeFormat(localeCode, {
+    const formatter = new Intl.DateTimeFormat(localeCode, {
       ...options,
       calendar: UMM_AL_QURA_CALENDAR,
       numberingSystem: BASE_NUMBERING_SYSTEM,
-    }).format(date);
+    });
+    if (formatter.resolvedOptions().calendar !== UMM_AL_QURA_CALENDAR) {
+      return undefined;
+    }
+    if (
+      (!options.month && !options.dateStyle) ||
+      clampGregorianDate(date) !== date
+    ) {
+      return formatter.format(date);
+    }
+
+    // ICU and the converter can place a month boundary on different days.
+    // A single-digit day inside the grid's month gives its localized name
+    // and shows whether this locale pads the day number.
+    const { day } = toHijriDate(date);
+    const monthSample = new Date(
+      date.getFullYear(),
+      date.getMonth(),
+      date.getDate() - day + 5,
+    );
+    if (options.month) return formatter.format(monthSample);
+
+    return formatter
+      .formatToParts(monthSample)
+      .map(({ type, value }) => {
+        if (type === "weekday") {
+          const actual = new Date(
+            date.getFullYear(),
+            date.getMonth(),
+            date.getDate(),
+          );
+          return (
+            formatter
+              .formatToParts(actual)
+              .find((part) => part.type === "weekday")?.value ?? value
+          );
+        }
+        if (type === "day")
+          return value.startsWith("0")
+            ? formatPaddedNumber(day)
+            : formatNumber(day);
+        return value;
+      })
+      .join("");
   } catch {
     return undefined;
   }
