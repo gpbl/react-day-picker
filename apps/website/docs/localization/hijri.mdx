@@ -42,7 +42,7 @@ import { DayPicker, enUS } from "@daypicker/hijri";
 
 ### Display a selected date
 
-Use the Hijri date library to display a selection with the same calendar table as the grid. The Umm al-Qura table bundled with a browser's `Intl.DateTimeFormat` can place a month boundary on a different day.
+When displaying a selected date outside the picker, use `getDateLib` to format it the same way as the calendar grid. For example, the grid shows August 11, 2029 as **1 Rabi II 1451**, while the browser’s Umm al-Qura calendar may show the same date as **30 Rabi I 1451**. Formatting with `getDateLib` keeps the displayed date consistent with the day the user selected.
 
 ```tsx
 import { arSA, getDateLib } from "@daypicker/hijri";
