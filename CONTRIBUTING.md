@@ -36,25 +36,24 @@ cd react-day-picker
 pnpm install
 ```
 
-### DayPicker Workspace
+### VS Code Setup
 
-If your are using [Visual Studio code](https://code.visualstudio.com) open the [react-day-picker.code-workspace](https://github.com/gpbl/react-day-picker/blob/main/react-day-picker.code-workspace) to set up the development environment. This workspace includes:
+If you are using [Visual Studio Code](https://code.visualstudio.com), open the repository folder. The tasks in `.vscode/tasks.json` include:
 
-- Suggested extensions for the project
-- TypeScript compiler running in watch mode for the ESM export
+- TypeScript compiler running in watch mode for the ESM output of the packages (starts when the folder is opened)
 - Docusaurus website running at http://localhost:2001, with documentation and API docs
 - Vite.js examples app served at http://localhost:5173
   - Use this app to run isolated test cases and examples, exported by `/examples/index.ts`
 
 ### Test Driven Development
 
-DayPicker development is test-driven. Change code and run the tests using `pnpm run test-watch` or `pnpm run test`. The Jest plugin in the VS Code workspace is recommended for running tests.
+DayPicker development is test-driven. Change code and run the tests using `pnpm run test-watch` or `pnpm run test`. The Jest extension for VS Code is recommended for running tests.
 
 ### Useful Scripts
 
 - To run the build in watch mode:
   ```sh
-  pnpm tsc --project tsconfig-esm.json --watch
+  pnpm --filter react-day-picker exec tsc --project tsconfig-esm.json --watch
   ```
 - To run the tests in watch mode:
   ```
