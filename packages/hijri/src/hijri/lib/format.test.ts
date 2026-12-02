@@ -1,3 +1,4 @@
+import { enGB } from "date-fns/locale/en-GB";
 import { DateLib } from "../../classes/DateLib.js";
 import { enUS } from "../../locale/en-US.js";
 import { format } from "./format.js";
@@ -10,6 +11,12 @@ describe("hijri format", () => {
     expect(format(ramadanDate, "LLLL y", { locale: enUS })).toBe(
       "Ramadan 1446",
     );
+  });
+
+  test("keeps localized date order and padding at a month boundary", () => {
+    const date = new Date(2029, 7, 11);
+    expect(format(date, "P", { locale: enUS })).toBe("4/1/1451 AH");
+    expect(format(date, "P", { locale: enGB })).toBe("01/04/1451 AH");
   });
 
   test("formats day token in range", () => {
@@ -37,6 +44,21 @@ describe("hijri format", () => {
 
       expect(dateLib.format(ramadanDate, "d")).toBe("٨");
     });
+  });
+
+  test("uses the converter when Intl silently falls back to Gregorian", () => {
+    const original = Intl.DateTimeFormat;
+    const mock = jest.spyOn(Intl, "DateTimeFormat");
+    mock.mockImplementation(((locales, options) => {
+      return new original(locales, { ...options, calendar: "gregory" });
+    }) as typeof Intl.DateTimeFormat);
+    try {
+      expect(format(ramadanDate, "LLLL y", { locale: enUS })).toBe(
+        "Ramadan 1446",
+      );
+    } finally {
+      mock.mockRestore();
+    }
   });
 
   describe('when Intl.DateTimeFormat does not support "islamic-umalqura"', () => {
