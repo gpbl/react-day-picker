@@ -1,5 +1,12 @@
 # @daypicker/persian
 
+## 10.0.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @daypicker/react@10.0.3
+
 ## 10.0.2
 
 ### Patch Changes

@@ -1,5 +1,14 @@
 # @daypicker/hijri
 
+## 10.0.3
+
+### Patch Changes
+
+- [#3040](https://github.com/gpbl/react-day-picker/pull/3040) [`af691a1`](https://github.com/gpbl/react-day-picker/commit/af691a153cc6ab0ad3d99061bd78b94192ad796f) Thanks [@yucheng-du](https://github.com/yucheng-du)! - Use the same Hijri calendar dates in month captions, day labels, and the calendar grid when the browser's Umm al-Qura table differs.
+
+- Updated dependencies []:
+  - @daypicker/react@10.0.3
+
 ## 10.0.2
 
 ### Patch Changes

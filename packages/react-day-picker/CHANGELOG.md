@@ -1,5 +1,7 @@
 # react-day-picker
 
+## 10.0.3
+
 ## 10.0.2
 
 ### Patch Changes
