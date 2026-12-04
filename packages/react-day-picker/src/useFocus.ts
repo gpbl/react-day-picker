@@ -69,6 +69,8 @@ export function useFocus<T extends DayPickerProps>(
       day.isEqualTo(focusedDay),
     );
     if (!isFocusedDayDisplayed) {
+      // `blur` isn't called when the focused day is removed from the DOM.
+      setLastFocused(focusedDay);
       setFocused(focusTarget);
     }
   }, [calendar.days, focusedDay, focusTarget]);

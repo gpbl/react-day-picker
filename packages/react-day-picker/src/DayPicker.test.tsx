@@ -544,6 +544,31 @@ describe("when the `month` is changed programmatically", () => {
       });
     });
 
+    describe("when focus moved to another day before the month changed", () => {
+      const previousDay = new Date(2026, 2, 10);
+
+      beforeEach(() => {
+        const renderMonth = (month: Date) => (
+          <DayPicker
+            month={month}
+            mode="single"
+            onSelect={onSelect}
+            selected={initialDay}
+          />
+        );
+        const { rerender } = render(renderMonth(initialDay));
+        act(() => dateButton(previousDay).focus());
+        act(() => dateButton(initialDay).focus());
+
+        rerender(renderMonth(newDay));
+        rerender(renderMonth(initialDay));
+      });
+
+      test("restores focus to the last focused day when the month is restored", () => {
+        expect(activeElement()).toBe(dateButton(initialDay));
+      });
+    });
+
     describe("when focus is outside the day grid", () => {
       let outsideButton: HTMLButtonElement;
 
