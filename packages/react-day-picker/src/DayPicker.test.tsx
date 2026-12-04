@@ -544,6 +544,55 @@ describe("when the `month` is changed programmatically", () => {
       });
     });
 
+    describe("when focus moved to another day before the month changed", () => {
+      const previousDay = new Date(2026, 2, 10);
+      const focusedDay = new Date(2026, 2, 20);
+      let setMonth: (month: Date) => void;
+
+      beforeEach(() => {
+        const renderMonth = (month: Date) => (
+          <DayPicker
+            month={month}
+            mode="single"
+            onSelect={onSelect}
+            selected={initialDay}
+          />
+        );
+        const { rerender } = render(renderMonth(initialDay));
+        setMonth = (month) => rerender(renderMonth(month));
+        act(() => dateButton(previousDay).focus());
+        act(() => dateButton(focusedDay).focus());
+      });
+
+      test("restores focus to the last focused day when the month is restored", () => {
+        setMonth(newDay);
+        setMonth(initialDay);
+        expect(activeElement()).toBe(dateButton(focusedDay));
+      });
+
+      test("restores focus after displaying several other months", () => {
+        setMonth(new Date(2026, 3, 1));
+        setMonth(newDay);
+        setMonth(initialDay);
+        expect(activeElement()).toBe(dateButton(focusedDay));
+      });
+
+      test("restores focus after the keyboard moved it to another month", async () => {
+        await user.keyboard("{PageDown}");
+        setMonth(new Date(2026, 3, 1));
+        setMonth(initialDay);
+        expect(activeElement()).toBe(dateButton(focusedDay));
+      });
+
+      test("keeps focus on the same day when the month change is ignored", async () => {
+        act(() => dateButton(focusedDay).blur());
+        act(() => dateButton(focusedDay).focus());
+        await user.keyboard("{PageDown}");
+        await user.keyboard("{PageDown}");
+        expect(activeElement()).toBe(dateButton(focusedDay));
+      });
+    });
+
     describe("when focus is outside the day grid", () => {
       let outsideButton: HTMLButtonElement;
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { CalendarDay, DateLib } from "./classes/index.js";
 import { calculateFocusTarget } from "./helpers/calculateFocusTarget.js";
@@ -62,14 +62,33 @@ export function useFocus<T extends DayPickerProps>(
     autoFocus ? focusTarget : undefined,
   );
 
-  useEffect(() => {
-    if (!focusedDay || !focusTarget) return;
+  // The last displayed day focused by the user, until it is blurred.
+  const userFocusedRef = useRef<CalendarDay | undefined>(undefined);
+  // The day focused in place of a day that is no longer displayed.
+  const replacementRef = useRef<CalendarDay | undefined>(undefined);
 
-    const isFocusedDayDisplayed = calendar.days.some((day) =>
-      day.isEqualTo(focusedDay),
-    );
-    if (!isFocusedDayDisplayed) {
+  useEffect(() => {
+    if (!focusedDay) {
+      userFocusedRef.current = undefined;
+      replacementRef.current = undefined;
+      return;
+    }
+    if (!focusTarget) return;
+
+    const isDisplayed = (target: CalendarDay) =>
+      calendar.days.some((day) => day.isEqualTo(target));
+
+    // `blur` isn't called when the focused day is removed from the DOM.
+    if (userFocusedRef.current && !isDisplayed(userFocusedRef.current)) {
+      setLastFocused(userFocusedRef.current);
+    }
+
+    if (!isDisplayed(focusedDay)) {
+      replacementRef.current = focusTarget;
       setFocused(focusTarget);
+    } else if (!replacementRef.current?.isEqualTo(focusedDay)) {
+      replacementRef.current = undefined;
+      userFocusedRef.current = focusedDay;
     }
   }, [calendar.days, focusedDay, focusTarget]);
 
