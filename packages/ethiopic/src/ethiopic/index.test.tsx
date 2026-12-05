@@ -1,7 +1,8 @@
 import React from "react";
 import { grid } from "@/test/elements";
-import { render, screen } from "@/test/render";
+import { act, render, screen, within } from "@/test/render";
 import { setTestTime } from "@/test/setTestTime";
+import { user } from "@/test/user";
 import { enUS } from "../locale/en-US.js";
 import { DayPicker } from "./index";
 
@@ -32,6 +33,28 @@ describe("Ethiopic DayPicker", () => {
     // ARIA labels should contain English weekday names
     const fridayCells = screen.getAllByRole("gridcell", { name: /Friday,/ });
     expect(fridayCells.length).toBeGreaterThan(0);
+  });
+
+  test("renders 7 days in every week", () => {
+    render(<DayPicker locale={enUS} numerals="latn" showOutsideDays />);
+    const weeks = within(grid()).getAllByRole("row").slice(1);
+    for (const week of weeks) {
+      expect(within(week).getAllByRole("gridcell")).toHaveLength(7);
+    }
+  });
+
+  test("moves focus to Sunday when pressing End", async () => {
+    render(<DayPicker mode="single" locale={enUS} numerals="latn" />);
+    const monday = screen.getByRole("button", {
+      name: "Monday, Tahsas 14, 2017",
+    });
+    act(() => monday.focus());
+
+    await user.keyboard("{End}");
+
+    expect(
+      screen.getByRole("button", { name: "Sunday, Tahsas 20, 2017" }),
+    ).toHaveFocus();
   });
 
   test("dropdown caption shows year without day/month parts", () => {

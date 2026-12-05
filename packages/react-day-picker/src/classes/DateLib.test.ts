@@ -51,4 +51,20 @@ describe("DateLib overrides", () => {
     expect(dateLib.startOfMonth(today)).toBe(startOfMonth);
     expect(dateLib.startOfMonth(today)).toBeInstanceOf(Date);
   });
+
+  test("passes the DateLib options to the week overrides", () => {
+    const startOfWeek = jest.fn((date: Date) => date);
+    const endOfWeek = jest.fn((date: Date) => date);
+    const dateLib = new DateLib(
+      { weekStartsOn: 1 },
+      { startOfWeek, endOfWeek },
+    );
+    const date = new Date(2024, 0, 15);
+
+    dateLib.startOfWeek(date);
+    dateLib.endOfWeek(date);
+
+    expect(startOfWeek).toHaveBeenCalledWith(date, dateLib.options);
+    expect(endOfWeek).toHaveBeenCalledWith(date, dateLib.options);
+  });
 });
