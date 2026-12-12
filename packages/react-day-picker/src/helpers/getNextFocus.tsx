@@ -34,7 +34,12 @@ export function getNextFocus(
   calendarEndMonth: Date | undefined,
   props: Pick<
     DayPickerProps,
-    "disabled" | "hidden" | "modifiers" | "ISOWeek" | "timeZone"
+    | "disabled"
+    | "hidden"
+    | "modifiers"
+    | "ISOWeek"
+    | "timeZone"
+    | "broadcastCalendar"
   >,
   dateLib: DateLib,
   attempt: number = 0,
@@ -63,7 +68,12 @@ export function getNextFocus(
     props.hidden && dateMatchModifiers(focusableDate, props.hidden, dateLib),
   );
 
-  const targetMonth = focusableDate;
+  // The first Monday of a broadcast month can fall in the previous month.
+  const targetMonth =
+    props.broadcastCalendar &&
+    (moveBy === "startOfWeek" || moveBy === "endOfWeek")
+      ? refDay.displayMonth
+      : focusableDate;
   const focusDay = new CalendarDay(focusableDate, targetMonth, dateLib);
 
   if (!isDisabled && !isHidden) {

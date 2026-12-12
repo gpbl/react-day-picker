@@ -305,3 +305,35 @@ describe("when week is set to start on a Monday", () => {
     });
   });
 });
+
+describe("when using the broadcast calendar", () => {
+  test("Home focuses Monday of the current week", async () => {
+    render(<Keyboard mode="single" broadcastCalendar />);
+    act(() => dateButton(today).focus());
+    await user.keyboard("{Home}");
+    expect(dateButton(new Date(2022, 5, 6))).toHaveFocus();
+  });
+
+  test("End focuses Sunday of the current week", async () => {
+    render(<Keyboard mode="single" broadcastCalendar />);
+    act(() => dateButton(today).focus());
+    await user.keyboard("{End}");
+    expect(dateButton(new Date(2022, 5, 12))).toHaveFocus();
+  });
+
+  test("End focuses Sunday even when the calendar overrides endOfWeek", async () => {
+    render(
+      <Keyboard mode="single" broadcastCalendar dateLib={{ endOfWeek }} />,
+    );
+    act(() => dateButton(today).focus());
+    await user.keyboard("{End}");
+    expect(dateButton(new Date(2022, 5, 12))).toHaveFocus();
+  });
+
+  test("Home keeps focus in the grid when Monday is in the previous month", async () => {
+    render(<Keyboard mode="single" broadcastCalendar />);
+    act(() => dateButton(new Date(2022, 5, 1)).focus());
+    await user.keyboard("{Home}");
+    expect(dateButton(new Date(2022, 4, 30))).toHaveFocus();
+  });
+});
