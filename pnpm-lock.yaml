@@ -31,7 +31,7 @@ importers:
         version: 2.31.0(@types/node@25.6.0)
       '@date-fns/tz':
         specifier: ^1.4.1
-        version: 1.4.1
+        version: 1.5.0
       '@daypicker/react':
         specifier: link:packages/react
         version: link:packages/react
@@ -73,7 +73,7 @@ importers:
         version: 19.2.3(@types/react@19.2.14)
       date-fns:
         specifier: ^4.1.0
-        version: 4.1.0
+        version: 4.4.0
       date-fns-jalali:
         specifier: ^4.1.0-0
         version: 4.1.0-0
@@ -179,7 +179,7 @@ importers:
         version: 2.1.1
       date-fns:
         specifier: ^4.1.0
-        version: 4.1.0
+        version: 4.4.0
       lucide-react:
         specifier: ^1.8.0
         version: 1.8.0(react@19.2.5)
@@ -237,7 +237,7 @@ importers:
         version: 2.1.1
       date-fns:
         specifier: ^4.1.0
-        version: 4.1.0
+        version: 4.4.0
       lucide-react:
         specifier: ^1.8.0
         version: 1.8.0(react@19.2.5)
@@ -392,7 +392,7 @@ importers:
         version: 19.2.14
       date-fns:
         specifier: ^4.1.0
-        version: 4.1.0
+        version: 4.4.0
       react:
         specifier: '>=16.8.0'
         version: 19.2.5
@@ -407,7 +407,7 @@ importers:
         version: 19.2.14
       date-fns:
         specifier: ^4.1.0
-        version: 4.1.0
+        version: 4.4.0
       react:
         specifier: '>=16.8.0'
         version: 19.2.5
@@ -422,7 +422,7 @@ importers:
         version: 19.2.14
       date-fns:
         specifier: ^4.1.0
-        version: 4.1.0
+        version: 4.4.0
       react:
         specifier: '>=16.8.0'
         version: 19.2.5
@@ -440,16 +440,13 @@ importers:
         version: 19.2.14
       date-fns:
         specifier: ^4.1.0
-        version: 4.1.0
+        version: 4.4.0
       react:
         specifier: '>=16.8.0'
         version: 19.2.5
 
   packages/persian:
     dependencies:
-      '@date-fns/tz':
-        specifier: ^1.4.1
-        version: 1.4.1
       '@daypicker/react':
         specifier: link:../react
         version: link:../react
@@ -478,14 +475,14 @@ importers:
   packages/react-day-picker:
     dependencies:
       '@date-fns/tz':
-        specifier: ^1.4.1
-        version: 1.4.1
+        specifier: ^1.5.0
+        version: 1.5.0
       '@types/react':
         specifier: '>=16.8.0'
         version: 19.2.14
       date-fns:
         specifier: ^4.1.0
-        version: 4.1.0
+        version: 4.4.0
       react:
         specifier: '>=16.8.0'
         version: 19.2.5
@@ -1661,8 +1658,8 @@ packages:
     peerDependencies:
       postcss: ^8.4
 
-  '@date-fns/tz@1.4.1':
-    resolution: {integrity: sha512-P5LUNhtbj6YfI3iJjw5EL9eUAG6OitD0W3fWQcpQjDRc/QIsL0tRNuO1PcDvPccWL1fSTXXdE1ds+l95DV/OFA==}
+  '@date-fns/tz@1.5.0':
+    resolution: {integrity: sha512-lwYN/vDPeNRULcepoE/LO2Pgx+7/RV+S9ARfbc9lr2DtGkOD7pAiruHvbR1RX3Qyf6ja47EWJDMsNK5vK08DJg==}
 
   '@discoveryjs/json-ext@0.5.7':
     resolution: {integrity: sha512-dBVuXR082gk3jsFp7Rd/JI4kytwGHecnCoTtXFb7DB6CNHp4rg5k1bhg0nWdLGLnOV71lmDzGQaLMy8iPLY0pw==}
@@ -4671,9 +4668,6 @@ packages:
 
   date-fns-jalali@4.1.0-0:
     resolution: {integrity: sha512-hTIP/z+t+qKwBDcmmsnmjWTduxCg+5KfdqWQvb2X/8C9+knYY6epN/pfxdDuyVlSVeFz0sM5eEfwIUQ70U4ckg==}
-
-  date-fns@4.1.0:
-    resolution: {integrity: sha512-Ukq0owbQXxa/U3EGtsdVBkR1w7KOQ5gIBqdH2hkvknzZPYvBxb/aa6E8L7tmjFtkwZBu3UXBbjIgPo/Ez4xaNg==}
 
   date-fns@4.4.0:
     resolution: {integrity: sha512-+1UMbeh68lH1SegH83CGWwpb6OHHbpSgr3+s5Eww5M4CAgswBpoWS0AjTOfEJ33HiYKz1hdj/KTFprzXHmq/6w==}
@@ -10522,7 +10516,7 @@ snapshots:
     dependencies:
       postcss: 8.5.31
 
-  '@date-fns/tz@1.4.1': {}
+  '@date-fns/tz@1.5.0': {}
 
   '@discoveryjs/json-ext@0.5.7': {}
 
@@ -14213,8 +14207,6 @@ snapshots:
 
   date-fns-jalali@4.1.0-0: {}
 
-  date-fns@4.1.0: {}
-
   date-fns@4.4.0: {}
 
   debounce@1.2.1: {}
@@ -17890,9 +17882,9 @@ snapshots:
 
   react-day-picker@9.14.0(react@19.2.5):
     dependencies:
-      '@date-fns/tz': 1.4.1
+      '@date-fns/tz': 1.5.0
       '@tabby_ai/hijri-converter': 1.0.5
-      date-fns: 4.1.0
+      date-fns: 4.4.0
       date-fns-jalali: 4.1.0-0
       react: 19.2.5
 
