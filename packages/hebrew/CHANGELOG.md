@@ -1,5 +1,13 @@
 # @daypicker/hebrew
 
+## 10.0.3
+
+### Patch Changes
+
+- fix: correct Hebrew calendar month boundaries [#3045](https://github.com/gpbl/react-day-picker/pull/3045) by [@Kakahaja07](https://github.com/Kakahaja07)
+- Updated dependencies
+  - @daypicker/react@10.0.3
+
 ## 10.0.2
 
 ### Patch Changes

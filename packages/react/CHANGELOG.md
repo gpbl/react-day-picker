@@ -1,5 +1,15 @@
 # @daypicker/react
 
+## 10.0.3
+
+### Patch Changes
+
+- fix: keep Home and End in the focused week when using the broadcast calendar [#3046](https://github.com/gpbl/react-day-picker/pull/3046) by [@JohanesPeterV](https://github.com/JohanesPeterV)
+- fix: respect `weekStartsOn` in the Ethiopic and Persian calendars [#3043](https://github.com/gpbl/react-day-picker/pull/3043) by [@YouKnowChatta](https://github.com/YouKnowChatta)
+- fix: avoid calling `useLayoutEffect` during server-side rendering [#3032](https://github.com/gpbl/react-day-picker/pull/3032) by [@andr2](https://github.com/andr2)
+- Updated dependencies
+  - react-day-picker@10.0.3
+
 ## 10.0.2
 
 ### Patch Changes

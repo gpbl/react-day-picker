@@ -1,5 +1,13 @@
 # @daypicker/hijri
 
+## 10.0.3
+
+### Patch Changes
+
+- fix: keep Hijri month captions and day labels consistent with the calendar grid [#3040](https://github.com/gpbl/react-day-picker/pull/3040) by [@yucheng-du](https://github.com/yucheng-du)
+- Updated dependencies
+  - @daypicker/react@10.0.3
+
 ## 10.0.2
 
 ### Patch Changes

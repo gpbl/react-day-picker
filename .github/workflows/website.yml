@@ -46,6 +46,8 @@ jobs:
           path: packages
       - run: pnpm install --frozen-lockfile
       - run: pnpm -F website typecheck
+      - name: Check TypeDoc API generation
+        run: pnpm -F website generate:api
 
   build-website:
     needs: [build-react-day-picker]

@@ -1,6 +1,6 @@
 {
   "name": "react-day-picker",
-  "version": "10.0.2",
+  "version": "10.0.3",
   "description": "Customizable Date Picker for React",
   "author": "Giampaolo Bellavite <io@gpbl.dev>",
   "homepage": "https://daypicker.dev",
@@ -164,7 +164,7 @@
     "locale.d.ts"
   ],
   "dependencies": {
-    "@date-fns/tz": "^1.4.1",
+    "@date-fns/tz": "^1.5.0",
     "date-fns": "^4.1.0"
   },
   "peerDependencies": {
