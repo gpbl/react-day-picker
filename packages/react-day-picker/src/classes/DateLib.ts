@@ -430,7 +430,7 @@ export class DateLib {
    */
   endOfWeek = (date: Date, options?: EndOfWeekOptions<Date>): Date => {
     return this.overrides?.endOfWeek
-      ? this.overrides.endOfWeek(date, options)
+      ? this.overrides.endOfWeek(date, options ?? this.options)
       : endOfWeek(date, this.options);
   };
 
