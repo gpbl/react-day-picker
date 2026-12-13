@@ -5,4 +5,4 @@
 "@daypicker/persian": patch
 ---
 
-Fix incomplete weeks in the Ethiopic and Persian calendars. The last row now includes all seven days, and the End key moves focus to the last day of the week according to `weekStartsOn`.
+Fix incomplete weeks in the Ethiopic and Persian calendars by respecting the configured `weekStartsOn` value.
