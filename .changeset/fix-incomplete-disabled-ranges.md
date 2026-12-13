@@ -1,5 +1,6 @@
 ---
 "react-day-picker": patch
+"@daypicker/react": patch
 ---
 
-Fix `excludeDisabled` allowing a selected range to include the defined date of an incomplete `DateRange` matcher.
+fix: respect incomplete date range matchers when excluding disabled days from a selection.
