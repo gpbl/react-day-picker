@@ -336,4 +336,17 @@ describe("when using the broadcast calendar", () => {
     await user.keyboard("{Home}");
     expect(dateButton(new Date(2022, 4, 30))).toHaveFocus();
   });
+
+  test("Home focuses the first visible day when outside days are hidden", async () => {
+    render(
+      <Keyboard mode="single" broadcastCalendar showOutsideDays={false} />,
+    );
+    act(() => dateButton(new Date(2022, 5, 3)).focus());
+
+    await user.keyboard("{Home}");
+    expect(dateButton(new Date(2022, 5, 1))).toHaveFocus();
+
+    await user.keyboard("{ArrowRight}");
+    expect(dateButton(new Date(2022, 5, 2))).toHaveFocus();
+  });
 });

@@ -40,6 +40,7 @@ export function getNextFocus(
     | "ISOWeek"
     | "timeZone"
     | "broadcastCalendar"
+    | "showOutsideDays"
   >,
   dateLib: DateLib,
   attempt: number = 0,
@@ -49,11 +50,19 @@ export function getNextFocus(
     return undefined;
   }
 
+  // Home cannot land on a hidden Monday in the previous month.
+  const navStart =
+    props.broadcastCalendar &&
+    props.showOutsideDays === false &&
+    moveBy === "startOfWeek"
+      ? dateLib.startOfMonth(refDay.displayMonth)
+      : calendarStartMonth;
+
   const focusableDate = getFocusableDate(
     moveBy,
     moveDir,
     refDay.date,
-    calendarStartMonth,
+    navStart,
     calendarEndMonth,
     props,
     dateLib,
