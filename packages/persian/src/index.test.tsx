@@ -25,6 +25,22 @@ describe("Persian DayPicker", () => {
     expect(container.firstElementChild).toHaveAttribute("dir", "ltr");
   });
 
+  test("renders seven days in every week when weeks start on Sunday", () => {
+    render(
+      <DayPicker
+        month={new Date(2024, 8, 1)}
+        weekStartsOn={0}
+        showOutsideDays
+      />,
+    );
+
+    const weeks = within(grid()).getAllByRole("row").slice(1);
+    expect(weeks.length).toBeGreaterThan(0);
+    for (const week of weeks) {
+      expect(within(week).getAllByRole("gridcell")).toHaveLength(7);
+    }
+  });
+
   test("applies dateLib overrides after Persian defaults", () => {
     render(
       <DayPicker
