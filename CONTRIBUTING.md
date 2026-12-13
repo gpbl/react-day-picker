@@ -22,6 +22,7 @@ There are many ways to contribute to the development of DayPicker:
 
 DayPicker is built using the following tools and libraries:
 
+- [Node.js](https://nodejs.org/) 24 or later (run `nvm use` to select the version in `.nvmrc`)
 - [pnpm](https://pnpm.io/) - for package management
 - [TypeScript](https://www.typescriptlang.org/) with [React](https://reactjs.org/)
 - [Docusaurus](https://docusaurus.io/) - for the documentation website
