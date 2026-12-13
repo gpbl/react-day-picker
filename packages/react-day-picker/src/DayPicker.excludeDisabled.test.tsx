@@ -1,6 +1,7 @@
 import React from "react";
-import { dateButton } from "@/test/elements";
-import { fireEvent, render } from "@/test/render";
+import { dateButton, gridcell } from "@/test/elements";
+import { render } from "@/test/render";
+import { user } from "@/test/user";
 import { DayPicker } from "./DayPicker";
 import type { DateRange, Matcher } from "./types";
 
@@ -13,8 +14,11 @@ const matchers: [string, Matcher | Matcher[]][] = [
   ["matcher array", [false, { from: disabledDate }]],
 ];
 
-test.each(matchers)("excludes a disabled %s", (_name, disabled) => {
+describe.each(
+  matchers,
+)("when excludeDisabled is set with a %s", (_name, disabled) => {
   const onSelect = jest.fn();
+
   function Calendar() {
     const [selected, setSelected] = React.useState<DateRange>();
     return (
@@ -31,34 +35,56 @@ test.each(matchers)("excludes a disabled %s", (_name, disabled) => {
       />
     );
   }
-  render(<Calendar />);
-  const disabledButton = dateButton(disabledDate);
-  expect(disabledButton).toBeDisabled();
-  fireEvent.click(dateButton(from));
-  fireEvent.click(dateButton(to));
-  expect(onSelect).toHaveBeenLastCalledWith({ from: to, to: undefined });
-  expect(disabledButton.closest("[data-day]")).not.toHaveAttribute(
-    "data-selected",
-    "true",
-  );
-  expect(dateButton(to).closest("[data-day]")).toHaveAttribute(
-    "data-selected",
-    "true",
-  );
+
+  beforeEach(() => {
+    render(<Calendar />);
+  });
+
+  test("disables the defined date", () => {
+    expect(dateButton(disabledDate)).toBeDisabled();
+  });
+
+  describe("when selecting across the disabled date", () => {
+    beforeEach(async () => {
+      await user.click(dateButton(from));
+      await user.click(dateButton(to));
+    });
+
+    test("starts a new range at the last clicked day", () => {
+      expect(onSelect).toHaveBeenLastCalledWith({ from: to, to: undefined });
+    });
+
+    test("leaves the disabled day unselected", () => {
+      expect(gridcell(disabledDate, true)).not.toHaveAttribute("aria-selected");
+    });
+
+    test("selects the last clicked day", () => {
+      expect(gridcell(to, true)).toHaveAttribute("aria-selected", "true");
+    });
+  });
 });
 
-test("allows a disabled incomplete range when excludeDisabled is false", () => {
+describe("when excludeDisabled is omitted", () => {
   const onSelect = jest.fn();
-  render(
-    <DayPicker
-      mode="range"
-      defaultMonth={from}
-      selected={{ from }}
-      onSelect={onSelect}
-      disabled={{ from: disabledDate }}
-    />,
-  );
-  expect(dateButton(disabledDate)).toBeDisabled();
-  fireEvent.click(dateButton(to));
-  expect(onSelect.mock.calls[0][0]).toEqual({ from, to });
+
+  beforeEach(async () => {
+    render(
+      <DayPicker
+        mode="range"
+        defaultMonth={from}
+        selected={{ from }}
+        onSelect={onSelect}
+        disabled={{ from: disabledDate }}
+      />,
+    );
+    await user.click(dateButton(to));
+  });
+
+  test("keeps the matched day disabled", () => {
+    expect(dateButton(disabledDate)).toBeDisabled();
+  });
+
+  test("allows the range to include the disabled day", () => {
+    expect(onSelect.mock.calls[0][0]).toEqual({ from, to });
+  });
 });
