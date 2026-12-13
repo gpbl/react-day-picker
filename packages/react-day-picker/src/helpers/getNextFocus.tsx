@@ -34,13 +34,7 @@ export function getNextFocus(
   calendarEndMonth: Date | undefined,
   props: Pick<
     DayPickerProps,
-    | "disabled"
-    | "hidden"
-    | "modifiers"
-    | "broadcastCalendar"
-    | "showOutsideDays"
-    | "ISOWeek"
-    | "timeZone"
+    "disabled" | "hidden" | "modifiers" | "ISOWeek" | "timeZone"
   >,
   dateLib: DateLib,
   attempt: number = 0,
@@ -69,18 +63,7 @@ export function getNextFocus(
     props.hidden && dateMatchModifiers(focusableDate, props.hidden, dateLib),
   );
 
-  let targetMonth = focusableDate;
-  if (
-    props.broadcastCalendar &&
-    props.showOutsideDays !== false &&
-    (moveBy === "day" || moveBy === "week")
-  ) {
-    // The last days of a month can belong to the next broadcast grid.
-    const month = dateLib.startOfMonth(focusableDate);
-    if (dateLib.isAfter(focusableDate, dateLib.endOfBroadcastWeek(month))) {
-      targetMonth = dateLib.addMonths(month, 1);
-    }
-  }
+  const targetMonth = focusableDate;
   const focusDay = new CalendarDay(focusableDate, targetMonth, dateLib);
 
   if (!isDisabled && !isHidden) {

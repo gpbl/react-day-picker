@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import type { CalendarDay, DateLib } from "./classes/index.js";
+import { CalendarDay, type DateLib } from "./classes/index.js";
 import { calculateFocusTarget } from "./helpers/calculateFocusTarget.js";
 import { getNextFocus } from "./helpers/getNextFocus.js";
 import type {
@@ -80,7 +80,7 @@ export function useFocus<T extends DayPickerProps>(
 
   const moveFocus = (moveBy: MoveFocusBy, moveDir: MoveFocusDir) => {
     if (!focusedDay) return;
-    const nextFocus = getNextFocus(
+    let nextFocus = getNextFocus(
       moveBy,
       moveDir,
       focusedDay,
@@ -90,6 +90,32 @@ export function useFocus<T extends DayPickerProps>(
       dateLib,
     );
     if (!nextFocus) return;
+
+    if (
+      props.broadcastCalendar &&
+      props.showOutsideDays !== false &&
+      (moveBy === "day" || moveBy === "week")
+    ) {
+      const { date } = nextFocus;
+      // Fixed weeks can render the same date in two broadcast grids.
+      const matches = calendar.days.filter((day) =>
+        dateLib.isSameDay(day.date, date),
+      );
+      const renderedDay =
+        matches.find((day) =>
+          dateLib.isSameMonth(day.displayMonth, focusedDay.displayMonth),
+        ) ?? matches[0];
+      if (renderedDay) {
+        setFocused(renderedDay);
+        return;
+      }
+
+      // The last days of a month can belong to the next broadcast grid.
+      const month = dateLib.startOfMonth(date);
+      if (dateLib.isAfter(date, dateLib.endOfBroadcastWeek(month))) {
+        nextFocus = new CalendarDay(date, dateLib.addMonths(month, 1), dateLib);
+      }
+    }
 
     if (props.disableNavigation) {
       const isNextInCalendar = calendar.days.some((day) =>
