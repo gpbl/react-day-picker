@@ -448,7 +448,7 @@ importers:
   packages/persian:
     dependencies:
       '@date-fns/tz':
-        specifier: ^1.4.1
+        specifier: ^1.5.0
         version: 1.5.0
       '@daypicker/react':
         specifier: link:../react
@@ -478,7 +478,7 @@ importers:
   packages/react-day-picker:
     dependencies:
       '@date-fns/tz':
-        specifier: ^1.4.1
+        specifier: ^1.5.0
         version: 1.5.0
       '@types/react':
         specifier: '>=16.8.0'
