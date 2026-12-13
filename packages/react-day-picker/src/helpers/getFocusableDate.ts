@@ -30,18 +30,16 @@ export function getFocusableDate(
   props: Pick<DayPickerProps, "ISOWeek" | "broadcastCalendar">,
   dateLib: DateLib,
 ): Date {
-  const { ISOWeek, broadcastCalendar } = props;
+  const useISOWeek = props.ISOWeek || props.broadcastCalendar;
   const {
     addDays,
     addMonths,
     addWeeks,
     addYears,
-    endOfBroadcastWeek,
     endOfISOWeek,
     endOfWeek,
     max,
     min,
-    startOfBroadcastWeek,
     startOfISOWeek,
     startOfWeek,
   } = dateLib;
@@ -51,17 +49,9 @@ export function getFocusableDate(
     month: addMonths,
     year: addYears,
     startOfWeek: (date: Date) =>
-      broadcastCalendar
-        ? startOfBroadcastWeek(date, dateLib)
-        : ISOWeek
-          ? startOfISOWeek(date)
-          : startOfWeek(date),
+      useISOWeek ? startOfISOWeek(date) : startOfWeek(date),
     endOfWeek: (date: Date) =>
-      broadcastCalendar
-        ? endOfBroadcastWeek(date)
-        : ISOWeek
-          ? endOfISOWeek(date)
-          : endOfWeek(date),
+      useISOWeek ? endOfISOWeek(date) : endOfWeek(date),
   };
 
   let focusableDate = moveFns[moveBy](refDate, moveDir === "after" ? 1 : -1);
