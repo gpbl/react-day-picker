@@ -738,6 +738,32 @@ describe("when the timeZone changes after mount", () => {
   });
 });
 
+test("navigates in the new time zone when both zones have the same initial offset", async () => {
+  const onMonthChange = jest.fn();
+  const props = {
+    defaultMonth: new Date("2024-01-15T12:00:00Z"),
+    onMonthChange,
+  };
+  const { rerender } = render(
+    <DayPicker {...props} timeZone="America/Denver" />,
+  );
+
+  rerender(<DayPicker {...props} timeZone="America/Phoenix" />);
+  // Recompute the calendar after the time zone change has taken effect.
+  rerender(
+    <DayPicker {...props} timeZone="America/Phoenix" numberOfMonths={2} />,
+  );
+
+  await user.click(nextButton());
+  await user.click(nextButton());
+  await user.click(nextButton());
+
+  // Denver observes daylight saving time in April, while Phoenix stays at UTC-7.
+  expect(onMonthChange).toHaveBeenLastCalledWith(
+    new Date("2024-04-01T07:00:00.000Z"),
+  );
+});
+
 test("extends the default locale", () => {
   render(
     <DayPicker
