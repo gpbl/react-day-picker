@@ -1,3 +1,4 @@
+const formatReleaseLine = require("../scripts/format-release-line.cjs");
 const github = require("@changesets/changelog-github").default;
 
 module.exports = {
@@ -6,12 +7,7 @@ module.exports = {
     // the entry, but remove the GitHub formatter's surrounding blank lines.
     const line = (await github.getReleaseLine(changeset, type, options)).trim();
     const [first, ...details] = line.split("\n");
-    const entry = first.replace(
-      /^- (?:(\[#\d+\]\([^)]+\)) )?(?:\[`[^`]+`\]\([^)]+\) )?(?:Thanks (.+?)! )?- (.+)$/,
-      (_, pull, authors, summary) =>
-        `- ${summary.replace(/\.$/, "")}${pull ? ` ${pull}` : ""}${authors ? ` by ${authors}` : ""}`,
-    );
-    return [entry, ...details].join("\n");
+    return [formatReleaseLine(first), ...details].join("\n");
   },
 
   async getDependencyReleaseLine(_changesets, dependencies) {

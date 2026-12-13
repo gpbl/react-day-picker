@@ -1,6 +1,10 @@
 import { readFileSync } from "node:fs";
 import { publishablePackageDirs, readPackageInfo } from "./publish-packages";
 
+const formatReleaseLine: (
+  line: string,
+) => string = require("./format-release-line.cjs");
+
 const repoRoot = new URL("../", import.meta.url);
 
 function extractChangelogVersionSection(
@@ -65,16 +69,7 @@ function extractMeaningfulReleaseNotes(section: string): string[] {
       block.pop();
     }
 
-    // Older releases used the stock GitHub format. Keep recovery compatible.
-    block[0] = block[0].replace(
-      /^- (?:\[#\d+\]\([^)]+\)\s+)?(?:\[[`][^`]+[`]\]\([^)]+\)\s+)?(?:Thanks (?<users>.+?)!\s+)?-\s+(?<summary>.+)$/,
-      (_, users: string | undefined, summary: string) => {
-        const pullMatch = block[0].match(/\[#\d+\]\([^)]+\)/);
-        const pull = pullMatch?.[0] ?? "";
-        return `- ${summary}${pull ? ` ${pull}` : ""}${users ? ` by ${users}` : ""}`;
-      },
-    );
-
+    block[0] = formatReleaseLine(block[0]);
     noteBlocks.push(block.join("\n"));
   }
 

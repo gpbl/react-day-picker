@@ -81,7 +81,7 @@ function readPackageFile(path: string, packageVersion: string): string {
     if (packageDir === "packages/react") {
       return `## ${packageVersion}
 
-- docs: clarify the public \`useCalendar\` API documentation. [#2959](https://github.com/gpbl/react-day-picker/pull/2959) by [@gpbl](https://github.com/gpbl)
+- docs: clarify the public \`useCalendar\` API documentation [#2959](https://github.com/gpbl/react-day-picker/pull/2959) by [@gpbl](https://github.com/gpbl)
 - fix: preserve focus
 
   Keep the focused day visible.
@@ -122,7 +122,7 @@ describe("release notes", function describeReleaseNotes() {
   test("combines legacy and current entries once, retaining multiline details", () => {
     expect(buildReleaseBody("10.0.0-next.4")).toBe(`## What's Changed
 
-- docs: clarify the public \`useCalendar\` API documentation. [#2959](https://github.com/gpbl/react-day-picker/pull/2959) by [@gpbl](https://github.com/gpbl)
+- docs: clarify the public \`useCalendar\` API documentation [#2959](https://github.com/gpbl/react-day-picker/pull/2959) by [@gpbl](https://github.com/gpbl)
 - fix: preserve focus
 
   Keep the focused day visible.
