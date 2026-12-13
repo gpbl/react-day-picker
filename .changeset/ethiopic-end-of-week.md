@@ -2,6 +2,7 @@
 "react-day-picker": patch
 "@daypicker/react": patch
 "@daypicker/ethiopic": patch
+"@daypicker/persian": patch
 ---
 
-fix: end Ethiopic calendar weeks on the day before `weekStartsOn`, so the last week of the month includes Sunday and the End key moves focus to Sunday.
+Fix incomplete weeks in the Ethiopic and Persian calendars. The last row now includes all seven days, and the End key moves focus to the last day of the week according to `weekStartsOn`.

@@ -67,4 +67,14 @@ describe("DateLib overrides", () => {
     expect(startOfWeek).toHaveBeenCalledWith(date, dateLib.options);
     expect(endOfWeek).toHaveBeenCalledWith(date, dateLib.options);
   });
+
+  test("passes explicit options to the endOfWeek override", () => {
+    const endOfWeek = jest.fn((date: Date) => date);
+    const dateLib = new DateLib({ weekStartsOn: 1 }, { endOfWeek });
+    const date = new Date(2024, 0, 15);
+
+    dateLib.endOfWeek(date, { weekStartsOn: 0 });
+
+    expect(endOfWeek).toHaveBeenCalledWith(date, { weekStartsOn: 0 });
+  });
 });
