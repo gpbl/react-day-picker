@@ -10,7 +10,7 @@ import {
 describe("hebrew calendar math", () => {
   test("computes days in year", () => {
     expect(daysInHebrewYear(5784)).toBe(383);
-    expect(daysInHebrewYear(5785)).toBe(354);
+    expect(daysInHebrewYear(5785)).toBe(355);
   });
 
   test("knows leap years", () => {
@@ -32,10 +32,12 @@ describe("hebrew calendar math", () => {
   });
 
   test("daysInHebrewMonth reflects deficient and complete years", () => {
-    expect(daysInHebrewMonth(5782, 1)).toBe(30);
-    expect(daysInHebrewMonth(5782, 2)).toBe(30);
-    expect(daysInHebrewMonth(5775, 1)).toBe(29);
-    expect(daysInHebrewMonth(5775, 2)).toBe(29);
+    // 5785 is a complete year, so Cheshvan and Kislev both have 30 days.
+    expect(daysInHebrewMonth(5785, 1)).toBe(30);
+    expect(daysInHebrewMonth(5785, 2)).toBe(30);
+    // 5781 is a deficient year, so Cheshvan and Kislev both have 29 days.
+    expect(daysInHebrewMonth(5781, 1)).toBe(29);
+    expect(daysInHebrewMonth(5781, 2)).toBe(29);
   });
 
   test("roshHashanah difference equals length of previous year", () => {

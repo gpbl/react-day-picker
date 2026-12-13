@@ -41,6 +41,27 @@ describe("Hijri DayPicker", () => {
     expect(cell).toHaveAttribute("role", "gridcell");
   });
 
+  test("uses the same Hijri date for the grid, its caption and its day buttons", () => {
+    // The first day of Rabi II in the converter's table. Some ICU versions
+    // put the same Gregorian date on the last day of Rabi I.
+    const month = new Date(2029, 7, 11);
+    const monthName = new Intl.DateTimeFormat("en-US", {
+      calendar: "islamic-umalqura",
+      month: "long",
+    }).format(new Date(2029, 7, 25));
+
+    render(
+      <DayPicker month={month} mode="single" locale={enUS} numerals="latn" />,
+    );
+
+    expect(grid(`${monthName} 1451`)).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", {
+        name: `Saturday, ${monthName} 1, 1451 AH`,
+      }),
+    ).toHaveTextContent("1");
+  });
+
   test("renders Latin digits with Arabic locale when numerals=latn", () => {
     render(<DayPicker numerals="latn" />);
     expect(grid("رمضان 1446")).toBeInTheDocument();
