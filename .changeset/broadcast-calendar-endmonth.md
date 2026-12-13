@@ -2,4 +2,6 @@
 "react-day-picker": patch
 ---
 
-Fix broadcast calendar dropping the 5th week when `endMonth` is set to a 5-week broadcast month.
+pr: #3034
+
+fix: preserve the last week of five-week broadcast months when using `endMonth`

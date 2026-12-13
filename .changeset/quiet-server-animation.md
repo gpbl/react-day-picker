@@ -3,4 +3,6 @@
 "@daypicker/react": patch
 ---
 
-fix: do not call `useLayoutEffect` when rendering on the server, so React < 19 no longer logs a warning.
+pr: #3032
+
+fix: avoid calling `useLayoutEffect` during server-side rendering

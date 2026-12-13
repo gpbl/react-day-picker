@@ -34,6 +34,7 @@ const releaseNotesPackageInfoByDir: Record<
   },
 };
 
+let buildReleasePullRequestBody: ReleaseNotesModule["buildReleasePullRequestBody"];
 let buildReleaseBody: ReleaseNotesModule["buildReleaseBody"];
 let releaseNotesReadFileSyncMock: jest.Mock;
 
@@ -44,7 +45,9 @@ jest.mock("node:fs", () => ({
 beforeAll(async function loadModule() {
   releaseNotesReadFileSyncMock = (await import("node:fs"))
     .readFileSync as unknown as jest.Mock;
-  ({ buildReleaseBody } = await import("./release-notes"));
+  ({ buildReleaseBody, buildReleasePullRequestBody } = await import(
+    "./release-notes"
+  ));
 });
 
 beforeEach(function setupReleaseNotesMocks() {
@@ -75,6 +78,19 @@ function readPackageFile(path: string, packageVersion: string): string {
   }
 
   if (path.endsWith("/CHANGELOG.md")) {
+    if (packageDir === "packages/react") {
+      return `## ${packageVersion}
+
+- docs: clarify the public \`useCalendar\` API documentation. [#2959](https://github.com/gpbl/react-day-picker/pull/2959) by [@gpbl](https://github.com/gpbl)
+- fix: preserve focus
+
+  Keep the focused day visible.
+
+## 10.0.0-next.3
+
+- fix: previous release
+`;
+    }
     if (packageDir === "packages/react-day-picker") {
       return `# react-day-picker
 
@@ -103,19 +119,22 @@ DayPicker follows [Semantic Versioning](http://semver.org/).
 }
 
 describe("release notes", function describeReleaseNotes() {
-  test("it builds release notes from the current worktree", function testCurrentWorktree() {
-    const releaseBody = buildReleaseBody("10.0.0-next.4");
+  test("combines legacy and current entries once, retaining multiline details", () => {
+    expect(buildReleaseBody("10.0.0-next.4")).toBe(`## What's Changed
 
-    expect(releaseBody).toContain("## What's Changed");
-    expect(releaseBody).toContain("### react-day-picker");
-    expect(releaseBody).toContain(
-      "- docs: clarify the public `useCalendar` API documentation. [#2959](https://github.com/gpbl/react-day-picker/pull/2959) by [@gpbl](https://github.com/gpbl)",
+- docs: clarify the public \`useCalendar\` API documentation. [#2959](https://github.com/gpbl/react-day-picker/pull/2959) by [@gpbl](https://github.com/gpbl)
+- fix: preserve focus
+
+  Keep the focused day visible.
+
+**Full changelog** [v10.0.0-next.3...v10.0.0-next.4](https://github.com/gpbl/react-day-picker/compare/v10.0.0-next.3...v10.0.0-next.4)`);
+  });
+
+  test("the PR states what merging does and compares against main before the tag exists", () => {
+    expect(buildReleasePullRequestBody()).toBe(
+      "Merging this PR publishes v10.0.0-next.4 to npm and creates the GitHub Release.\n\n" +
+        buildReleaseBody("10.0.0-next.4", "main"),
     );
-    expect(releaseBody).not.toContain("DayPicker follows");
-    expect(releaseBody).not.toContain("Thanks [@gpbl]");
-    expect(releaseBody).not.toContain("[`a77f89c`]");
-    expect(releaseBody).not.toContain("Updated dependencies");
-    expect(releaseBody).not.toContain("@daypicker/buddhist");
   });
 
   test("it falls back when no matching package changelog sections exist", function testFallbackBody() {

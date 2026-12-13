@@ -2,4 +2,6 @@
 "@daypicker/hijri": patch
 ---
 
-Use the same Hijri calendar dates in month captions, day labels, and the calendar grid when the browser's Umm al-Qura table differs.
+pr: #3040
+
+fix: keep Hijri month captions and day labels consistent with the calendar grid
