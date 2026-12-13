@@ -1,5 +1,16 @@
 # react-day-picker
 
+## 10.0.3
+
+### Patch Changes
+
+- fix: keep arrow key navigation in the correct broadcast calendar grid [#3047](https://github.com/gpbl/react-day-picker/pull/3047) by [@gpbl](https://github.com/gpbl)
+- fix: preserve the last week of five-week broadcast months when using `endMonth` [#3034](https://github.com/gpbl/react-day-picker/pull/3034) by [@EnesKartal](https://github.com/EnesKartal)
+- fix: keep Home and End in the focused week when using the broadcast calendar [#3046](https://github.com/gpbl/react-day-picker/pull/3046) by [@JohanesPeterV](https://github.com/JohanesPeterV)
+- fix: respect `weekStartsOn` in the Ethiopic and Persian calendars [#3043](https://github.com/gpbl/react-day-picker/pull/3043) by [@YouKnowChatta](https://github.com/YouKnowChatta)
+- fix: avoid calling `useLayoutEffect` during server-side rendering [#3032](https://github.com/gpbl/react-day-picker/pull/3032) by [@andr2](https://github.com/andr2)
+- fix: update `@date-fns/tz` to correct date calculations around daylight saving time transitions [#3050](https://github.com/gpbl/react-day-picker/pull/3050) by [@gpbl](https://github.com/gpbl)
+
 ## 10.0.2
 
 ### Patch Changes
