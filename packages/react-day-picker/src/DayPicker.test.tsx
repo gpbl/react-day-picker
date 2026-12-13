@@ -437,6 +437,102 @@ describe("when a disabled day is focused", () => {
   });
 });
 
+describe("arrow navigation in the broadcast calendar", () => {
+  const june = new Date(2022, 5, 1);
+  const may30 = new Date(2022, 4, 30);
+  const may31 = new Date(2022, 4, 31);
+
+  test.each([
+    ["ArrowRight", may30, may31],
+    ["ArrowLeft", may31, may30],
+    ["ArrowLeft", june, may31],
+    ["ArrowUp", new Date(2022, 5, 6), may30],
+    ["ArrowDown", may31, new Date(2022, 5, 7)],
+  ] as const)("%s from %s stays in the June grid", async (key, from, to) => {
+    const onMonthChange = jest.fn();
+    render(
+      <DayPicker
+        mode="single"
+        broadcastCalendar
+        defaultMonth={june}
+        onMonthChange={onMonthChange}
+      />,
+    );
+
+    const target = dateButton(to);
+    act(() => dateButton(from).focus());
+    await user.keyboard(`{${key}}`);
+
+    expect(activeElement()).toBe(target);
+    expect(onMonthChange).not.toHaveBeenCalled();
+  });
+
+  test.each([
+    ["ArrowRight", 26, false],
+    ["ArrowRight", 26, true],
+    ["ArrowDown", 20, false],
+    ["ArrowDown", 20, true],
+  ] as const)("%s reaches June 27 in the padded fifth week from June %i (disableNavigation=%s)", async (key, from, disableNavigation) => {
+    const onMonthChange = jest.fn();
+    render(
+      <DayPicker
+        mode="single"
+        broadcastCalendar
+        fixedWeeks
+        disableNavigation={disableNavigation}
+        defaultMonth={june}
+        onMonthChange={onMonthChange}
+      />,
+    );
+
+    const target = dateButton(new Date(2022, 5, 27));
+    act(() => dateButton(new Date(2022, 5, from)).focus());
+    await user.keyboard(`{${key}}`);
+
+    expect(activeElement()).toBe(target);
+    expect(onMonthChange).not.toHaveBeenCalled();
+  });
+
+  test("skips disabled dates to a padded week in another visible grid", async () => {
+    const may29 = new Date(2022, 4, 29);
+    render(
+      <DayPicker
+        mode="single"
+        broadcastCalendar
+        fixedWeeks
+        numberOfMonths={2}
+        defaultMonth={may29}
+        disableNavigation
+        disabled={{ from: may30, to: new Date(2022, 5, 26) }}
+      />,
+    );
+
+    act(() => dateButton(may29).focus());
+    await user.keyboard("{ArrowRight}");
+
+    expect(activeElement()).toBe(dateButton(new Date(2022, 5, 27)));
+  });
+
+  test("ArrowRight from May 29 moves to May 30 in the June grid", async () => {
+    const onMonthChange = jest.fn();
+    const may29 = new Date(2022, 4, 29);
+    render(
+      <DayPicker
+        mode="single"
+        broadcastCalendar
+        defaultMonth={may29}
+        onMonthChange={onMonthChange}
+      />,
+    );
+
+    act(() => dateButton(may29).focus());
+    await user.keyboard("{ArrowRight}");
+
+    expect(onMonthChange).toHaveBeenCalledWith(june);
+    expect(activeElement()).toBe(dateButton(may30));
+  });
+});
+
 describe("when navigation is disabled", () => {
   beforeEach(() => {
     jest.useFakeTimers();

@@ -201,7 +201,7 @@ export function useCalendar(
     if (isDayInCalendar(day)) {
       return;
     }
-    goToMonth(day.date);
+    goToMonth(day.displayMonth);
   };
 
   const calendar = {
