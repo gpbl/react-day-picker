@@ -180,7 +180,7 @@ export function MyDatePicker() {
 
 ### Compose with the defaults
 
-When you want to add UI but keep the built-in behavior (focus, labels, modifier classes), wrap the default component from context.
+When you want to add UI but keep the built-in behavior (focus, labels, modifier classes), wrap the default `DayButton` component. Set a selection mode or pass `onDayClick` so DayPicker renders day buttons instead of plain text.
 
 ```tsx title="./WrappedDayButton.tsx"
 import { type DayButtonProps, DayButton, DayPicker, UI, useDayPicker } from "@daypicker/react";
@@ -199,7 +199,7 @@ function WrappedDayButton(props: DayButtonProps) {
 }
 
 export function WrappedDayExample() {
-  return <DayPicker components={{ DayButton: WrappedDayButton }} />;
+  return <DayPicker mode="single" components={{ DayButton: WrappedDayButton }} />;
 }
 ```
 
