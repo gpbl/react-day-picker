@@ -44,5 +44,5 @@ export function getPreviousMonth(
     return undefined;
   }
 
-  return addMonths(month, -offset);
+  return addMonths(month, -Math.min(offset, monthsDiff));
 }
