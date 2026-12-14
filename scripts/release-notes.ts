@@ -1,12 +1,16 @@
 import { readFileSync } from "node:fs";
-import { publishablePackageDirs } from "./publish-packages";
+import { publishablePackageDirs, readPackageInfo } from "./publish-packages";
+
+const formatReleaseLine: (
+  line: string,
+) => string = require("./format-release-line.cjs");
 
 const repoRoot = new URL("../", import.meta.url);
 
 function extractChangelogVersionSection(
   changelog: string,
   packageVersion: string,
-): string | null {
+) {
   const lines = changelog.split(/\r?\n/);
   const startIndex = lines.findIndex(
     (line) => line.trim() === `## ${packageVersion}`,
@@ -24,10 +28,10 @@ function extractChangelogVersionSection(
     }
   }
 
-  return lines
-    .slice(startIndex + 1, endIndex)
-    .join("\n")
-    .trim();
+  return {
+    content: lines.slice(startIndex + 1, endIndex).join("\n"),
+    previous: lines[endIndex]?.match(/^## v?(\d+\.\d+\.\d+[\w.-]*)$/)?.[1],
+  };
 }
 
 function extractMeaningfulReleaseNotes(section: string): string[] {
@@ -65,78 +69,53 @@ function extractMeaningfulReleaseNotes(section: string): string[] {
       block.pop();
     }
 
-    // Reformat stock changelog-github bullets so the change summary leads.
-    block[0] = block[0].replace(
-      /^- (?:\[#\d+\]\([^)]+\)\s+)?(?:\[[`][^`]+[`]\]\([^)]+\)\s+)?(?:Thanks (?<users>.+?)!\s+)?-\s+(?<summary>.+)$/,
-      (_, users: string | undefined, summary: string) => {
-        const pullMatch = block[0].match(/\[#\d+\]\([^)]+\)/);
-        const pull = pullMatch?.[0] ?? "";
-        return `- ${summary}${pull ? ` ${pull}` : ""}${users ? ` by ${users}` : ""}`;
-      },
-    );
-
+    block[0] = formatReleaseLine(block[0]);
     noteBlocks.push(block.join("\n"));
   }
 
   return noteBlocks;
 }
 
-export function buildReleaseBody(packageVersion: string): string {
-  const packageSections = publishablePackageDirs.flatMap((packageDir) => {
-    const packageJson = readFileSync(
-      new URL(`${packageDir}/package.json`, repoRoot),
-      "utf8",
-    );
-
-    const packageInfo = JSON.parse(packageJson) as {
-      name: string;
-      version: string;
-    };
-    if (packageInfo.version !== packageVersion) {
-      return [];
-    }
-
+export function buildReleaseBody(
+  packageVersion: string,
+  target = `v${packageVersion}`,
+): string {
+  const notes = new Set<string>();
+  let previous: string | undefined;
+  for (const dir of publishablePackageDirs) {
+    if (readPackageInfo(dir).version !== packageVersion) continue;
     const changelog = readFileSync(
-      new URL(`${packageDir}/CHANGELOG.md`, repoRoot),
+      new URL(`${dir}/CHANGELOG.md`, repoRoot),
       "utf8",
     );
+    const section = extractChangelogVersionSection(changelog, packageVersion);
+    if (!section) continue;
 
-    const versionSection = extractChangelogVersionSection(
-      changelog,
-      packageVersion,
-    );
-
-    if (!versionSection) {
-      return [];
+    // The packages are versioned together. Keep distinct notes from the same PR.
+    previous ??= section.previous;
+    for (const note of extractMeaningfulReleaseNotes(section.content)) {
+      notes.add(note);
     }
-
-    const noteBlocks = extractMeaningfulReleaseNotes(versionSection);
-    if (noteBlocks.length === 0) {
-      return [];
-    }
-
-    return [
-      {
-        packageName: packageInfo.name,
-        noteBlocks,
-      },
-    ];
-  });
-
-  if (packageSections.length === 0) {
-    return `Published package updates for ${packageVersion}.`;
   }
 
-  return [
-    "## What's Changed",
-    "",
-    ...packageSections.flatMap(({ packageName, noteBlocks }, index) => [
-      `### ${packageName}`,
+  if (!notes.size) return `Published package updates for ${packageVersion}.`;
+
+  const body = ["## What's Changed", "", ...notes];
+  if (previous) {
+    const range = `v${previous}...${target}`;
+    body.push(
       "",
-      ...noteBlocks.flatMap((block, blockIndex) =>
-        blockIndex === noteBlocks.length - 1 ? [block] : [block, ""],
-      ),
-      ...(index === packageSections.length - 1 ? [] : [""]),
-    ]),
+      `**Full changelog** [${range}](https://github.com/gpbl/react-day-picker/compare/${range})`,
+    );
+  }
+  return body.join("\n");
+}
+
+export function buildReleasePullRequestBody(): string {
+  const { version } = readPackageInfo("packages/react-day-picker");
+  return [
+    `Merging this PR publishes v${version} to npm and creates the GitHub Release.`,
+    "",
+    buildReleaseBody(version, "main"),
   ].join("\n");
 }

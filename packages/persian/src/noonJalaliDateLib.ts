@@ -1,4 +1,4 @@
-import { TZDate } from "@date-fns/tz";
+import { TZDate } from "@daypicker/react";
 import {
   addDays as addDaysJalali,
   addMonths as addMonthsJalali,

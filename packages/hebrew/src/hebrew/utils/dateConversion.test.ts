@@ -90,6 +90,73 @@ describe("hebrew absolute conversions", () => {
     expect(back.getMinutes()).toBe(0);
   });
 
+  test("matches known month boundaries outside 2023-2026", () => {
+    // 11 Dec 2026 is 1 Tevet 5787.
+    const tevet = toHebrewDate(new Date(2026, 11, 11));
+    expect(tevet.year).toBe(5787);
+    expect(getMonthCode(tevet.year, tevet.monthIndex)).toBe("tevet");
+    expect(tevet.day).toBe(1);
+
+    // Rosh Hashanah 5786 fell on 23 Sep 2025.
+    const roshHashanah5786 = toGregorianDate({
+      year: 5786,
+      monthIndex: 0,
+      day: 1,
+    });
+    expect(roshHashanah5786.getFullYear()).toBe(2025);
+    expect(roshHashanah5786.getMonth()).toBe(8);
+    expect(roshHashanah5786.getDate()).toBe(23);
+
+    // Rosh Hashanah 5788 falls on 2 Oct 2027.
+    const roshHashanah5788 = toGregorianDate({
+      year: 5788,
+      monthIndex: 0,
+      day: 1,
+    });
+    expect(roshHashanah5788.getFullYear()).toBe(2027);
+    expect(roshHashanah5788.getMonth()).toBe(9);
+    expect(roshHashanah5788.getDate()).toBe(2);
+
+    // Rosh Hashanah 5750 fell on 30 Sep 1989.
+    const roshHashanah5750 = toGregorianDate({
+      year: 5750,
+      monthIndex: 0,
+      day: 1,
+    });
+    expect(roshHashanah5750.getFullYear()).toBe(1989);
+    expect(roshHashanah5750.getMonth()).toBe(8);
+    expect(roshHashanah5750.getDate()).toBe(30);
+  });
+
+  test("agrees with the Intl hebrew calendar on sampled days", () => {
+    const intl = new Intl.DateTimeFormat("en-u-ca-hebrew", {
+      timeZone: "UTC",
+      day: "numeric",
+      year: "numeric",
+    });
+    // Sample roughly every five weeks from 1950 to 2100 so the test stays
+    // fast while still covering many month boundaries and leap years.
+    const start = Date.UTC(1950, 0, 1);
+    const end = Date.UTC(2100, 0, 1);
+    const step = 37 * 24 * 60 * 60 * 1000;
+    for (let time = start; time < end; time += step) {
+      const utc = new Date(time);
+      const local = new Date(
+        utc.getUTCFullYear(),
+        utc.getUTCMonth(),
+        utc.getUTCDate(),
+      );
+      const parts = intl.formatToParts(utc);
+      const intlDay = Number(parts.find((part) => part.type === "day")?.value);
+      const intlYear = Number(
+        parts.find((part) => part.type === "year")?.value,
+      );
+      const hebrew = toHebrewDate(local);
+      expect(hebrew.day).toBe(intlDay);
+      expect(hebrew.year).toBe(intlYear);
+    }
+  });
+
   test("handles very early gregorian dates", () => {
     const early = new Date(0);
     early.setUTCFullYear(10, 0, 15);

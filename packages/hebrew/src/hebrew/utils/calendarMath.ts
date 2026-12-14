@@ -31,9 +31,13 @@ function monthsElapsed(year: number): number {
 function hebrewCalendarElapsedDays(year: number): number {
   const months = monthsElapsed(year);
   const parts = 204 + 793 * mod(months, 1080);
-  const hours = 5 + 12 * months + 793 * Math.floor(months / 1080);
+  const hours =
+    5 +
+    12 * months +
+    793 * Math.floor(months / 1080) +
+    Math.floor(parts / 1080);
   const day = 1 + 29 * months + Math.floor(hours / 24);
-  const partsRemain = mod(hours, 24) * 1080 + parts;
+  const partsRemain = mod(hours, 24) * 1080 + mod(parts, 1080);
 
   let roshHashanah = day;
   const leapYear = isHebrewLeapYear(year);

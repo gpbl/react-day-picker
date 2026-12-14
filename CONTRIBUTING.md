@@ -22,6 +22,7 @@ There are many ways to contribute to the development of DayPicker:
 
 DayPicker is built using the following tools and libraries:
 
+- [Node.js](https://nodejs.org/) 24 or later (run `nvm use` to select the version in `.nvmrc`)
 - [pnpm](https://pnpm.io/) - for package management
 - [TypeScript](https://www.typescriptlang.org/) with [React](https://reactjs.org/)
 - [Docusaurus](https://docusaurus.io/) - for the documentation website
@@ -48,6 +49,8 @@ If you are using [Visual Studio Code](https://code.visualstudio.com), open the r
 ### Test Driven Development
 
 DayPicker development is test-driven. Change code and run the tests using `pnpm run test-watch` or `pnpm run test`. The Jest extension for VS Code is recommended for running tests.
+
+For changes that affect consumers, [write a changeset](https://github.com/gpbl/react-day-picker/blob/main/.changeset/README.md#writing-changesets) with a short release note.
 
 ### Useful Scripts
 
