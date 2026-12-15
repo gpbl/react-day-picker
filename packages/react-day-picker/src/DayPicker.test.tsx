@@ -308,6 +308,29 @@ describe("when navigating with month callbacks", () => {
   });
 });
 
+test("onPrevClick receives startMonth when paging back past it", async () => {
+  const january = new Date(2024, 0, 1);
+  const onPrevClick = jest.fn();
+  const onMonthChange = jest.fn();
+
+  render(
+    <DayPicker
+      defaultMonth={new Date(2024, 1, 1)}
+      startMonth={january}
+      numberOfMonths={2}
+      pagedNavigation
+      onPrevClick={onPrevClick}
+      onMonthChange={onMonthChange}
+    />,
+  );
+
+  await user.click(previousButton());
+
+  expect(screen.getAllByRole("grid")[0]).toHaveAccessibleName("January 2024");
+  expect(onMonthChange).toHaveBeenCalledWith(january);
+  expect(onPrevClick).toHaveBeenCalledWith(january);
+});
+
 test("passes Date values and DateLib options to custom formatters and labels", () => {
   const formatterDates: unknown[] = [];
   const formatterOptions: unknown[] = [];

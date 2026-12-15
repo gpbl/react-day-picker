@@ -7,9 +7,10 @@ import type { DayPickerProps } from "../types/index.js";
  *
  * The previous month is not always the previous calendar month:
  *
- * - If it is before the `calendarStartMonth`, it returns `undefined`.
- * - If paged navigation is enabled, it skips back by the number of displayed
- *   months.
+ * - If the first displayed month is at or before `calendarStartMonth`, it
+ *   returns `undefined`.
+ * - Paged navigation moves back by the number of displayed months, stopping
+ *   at `calendarStartMonth` if fewer months are available.
  *
  * @param firstDisplayedMonth The first month currently displayed in the
  *   calendar.
@@ -44,5 +45,5 @@ export function getPreviousMonth(
     return undefined;
   }
 
-  return addMonths(month, -offset);
+  return addMonths(month, -Math.min(offset, monthsDiff));
 }
