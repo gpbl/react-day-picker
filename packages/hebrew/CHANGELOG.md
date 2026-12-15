@@ -1,5 +1,12 @@
 # @daypicker/hebrew
 
+## 10.0.4
+
+### Patch Changes
+
+- Updated dependencies
+  - @daypicker/react@10.0.4
+
 ## 10.0.3
 
 ### Patch Changes
