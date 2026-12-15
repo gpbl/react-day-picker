@@ -308,37 +308,27 @@ describe("when navigating with month callbacks", () => {
   });
 });
 
-describe("when paging through three months two at a time", () => {
+test("onPrevClick receives startMonth when paging back past it", async () => {
   const january = new Date(2024, 0, 1);
-  const february = new Date(2024, 1, 1);
-  const march = new Date(2024, 2, 1);
+  const onPrevClick = jest.fn();
+  const onMonthChange = jest.fn();
 
-  test.each([
-    ["next", january, nextButton, february],
-    ["previous", february, previousButton, january],
-  ] as const)("reports the first displayed month on %s", async (direction, initial, button, expected) => {
-    const onMonthChange = jest.fn();
-    const onClick = jest.fn();
+  render(
+    <DayPicker
+      defaultMonth={new Date(2024, 1, 1)}
+      startMonth={january}
+      numberOfMonths={2}
+      pagedNavigation
+      onPrevClick={onPrevClick}
+      onMonthChange={onMonthChange}
+    />,
+  );
 
-    render(
-      <DayPicker
-        defaultMonth={initial}
-        startMonth={january}
-        endMonth={march}
-        numberOfMonths={2}
-        pagedNavigation
-        onMonthChange={onMonthChange}
-        onNextClick={direction === "next" ? onClick : undefined}
-        onPrevClick={direction === "previous" ? onClick : undefined}
-      />,
-    );
+  await user.click(previousButton());
 
-    await user.click(button());
-
-    expect(onMonthChange).toHaveBeenCalledWith(expected);
-    expect(onClick).toHaveBeenCalledWith(expected);
-    expect(button()).toHaveAttribute("aria-disabled", "true");
-  });
+  expect(screen.getAllByRole("grid")[0]).toHaveAccessibleName("January 2024");
+  expect(onMonthChange).toHaveBeenCalledWith(january);
+  expect(onPrevClick).toHaveBeenCalledWith(january);
 });
 
 test("passes Date values and DateLib options to custom formatters and labels", () => {

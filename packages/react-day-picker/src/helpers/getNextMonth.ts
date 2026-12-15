@@ -48,7 +48,5 @@ export function getNextMonth(
     return undefined;
   }
 
-  // Leave room for the other displayed months on the last page.
-  const maxOffset = monthsDiff - numberOfMonths + 1;
-  return addMonths(month, Math.min(offset, maxOffset));
+  return addMonths(month, offset);
 }
