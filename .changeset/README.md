@@ -33,10 +33,10 @@ Trusted publishing for the public packages should point at the `release.yml` wor
 
 ## Writing changesets
 
-Release notes are generated from the changeset summaries that land in package changelogs. Keep the summary short, consumer-facing, and prefixed with the type of change when possible:
+Run `pnpm changeset` and describe one change per entry. Start with a conventional prefix and a lowercase imperative verb. Omit the final period, PR link and author credit. The formatter adds links and attribution automatically.
 
-- `feat: add support for custom weekday abbreviations.`
-- `fix: preserve the selected range when navigating with the keyboard.`
-- `docs: clarify the public useCalendar API documentation.`
+- fix: keep Home and End in the focused week when using the broadcast calendar
+- feat: add support for custom weekday abbreviations
+- docs: clarify the public `useCalendar` API
 
-That makes the repo GitHub Release notes read more cleanly once the summary is rendered ahead of the PR link and contributor attribution.
+Keep additional details, such as migration instructions, in a separate paragraph. Package changelogs include dependency updates. The release PR and GitHub Release combine identical entries across packages and omit internal dependency updates.

@@ -1,5 +1,13 @@
 # @daypicker/ethiopic
 
+## 10.0.3
+
+### Patch Changes
+
+- fix: respect `weekStartsOn` in the Ethiopic and Persian calendars [#3043](https://github.com/gpbl/react-day-picker/pull/3043) by [@YouKnowChatta](https://github.com/YouKnowChatta)
+- Updated dependencies
+  - @daypicker/react@10.0.3
+
 ## 10.0.2
 
 ### Patch Changes

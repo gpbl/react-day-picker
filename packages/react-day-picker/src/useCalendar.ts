@@ -104,8 +104,7 @@ export function useCalendar(
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: change the initial month when the time zone changes.
   useEffect(() => {
-    const newInitialMonth = getInitialMonth(props, navStart, navEnd, dateLib);
-    setFirstMonth(newInitialMonth);
+    setFirstMonth(initialMonth);
   }, [props.timeZone]);
 
   /** The months displayed in the calendar. */
@@ -201,7 +200,7 @@ export function useCalendar(
     if (isDayInCalendar(day)) {
       return;
     }
-    goToMonth(day.date);
+    goToMonth(day.displayMonth);
   };
 
   const calendar = {

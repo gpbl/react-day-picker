@@ -57,6 +57,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Summarize the versioned changelogs
+        if: steps.changesets.outputs.pullRequestNumber != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ steps.changesets.outputs.pullRequestNumber }}
+        run: |
+          node --import tsx -e 'console.log(require("./scripts/release-notes.ts").buildReleasePullRequestBody())' > "$RUNNER_TEMP/release-notes.md"
+          gh pr edit "$PR_NUMBER" --body-file "$RUNNER_TEMP/release-notes.md"
+
       - name: Recover release for a merged release PR commit
         if: github.event_name == 'workflow_dispatch'
         env:
