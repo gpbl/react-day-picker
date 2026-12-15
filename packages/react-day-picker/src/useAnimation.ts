@@ -16,6 +16,9 @@ const asHtmlElement = (element: Element | null): HTMLElement | null => {
   return null;
 };
 
+// DOMTokenList expects separate, non-empty tokens for custom class names.
+const classTokens = (value: string) => value?.match(/\S+/g) ?? [];
+
 const queryMonthEls = (element: HTMLElement) => [
   ...(element.querySelectorAll("[data-animated-month]") ?? []),
 ];
@@ -89,13 +92,14 @@ export function useAnimation(
       previousMonths[0].date,
     );
 
-    const captionAnimationClass = isAfterPreviousMonth
-      ? classNames[Animation.caption_after_enter]
-      : classNames[Animation.caption_before_enter];
-
-    const weeksAnimationClass = isAfterPreviousMonth
-      ? classNames[Animation.weeks_after_enter]
-      : classNames[Animation.weeks_before_enter];
+    const captionAfter = classTokens(classNames[Animation.caption_after_enter]);
+    const captionBefore = classTokens(
+      classNames[Animation.caption_before_enter],
+    );
+    const weeksAfter = classTokens(classNames[Animation.weeks_after_enter]);
+    const weeksBefore = classTokens(classNames[Animation.weeks_before_enter]);
+    const captionClasses = isAfterPreviousMonth ? captionAfter : captionBefore;
+    const weeksClasses = isAfterPreviousMonth ? weeksAfter : weeksBefore;
 
     // get previous root element snapshot before updating the snapshot ref
     const previousRootElSnapshot = previousRootElSnapshotRef.current;
@@ -118,23 +122,16 @@ export function useAnimation(
           currentMonthElSnapshot.removeChild(previousMonthElSnapshot);
         }
 
-        // remove animation classes from the new month snapshots
-        // remove both directions: a re-render with the same month can't tell which one is running
-        const captionEl = queryCaptionEl(currentMonthElSnapshot);
-        if (captionEl) {
-          captionEl.classList.remove(
-            classNames[Animation.caption_after_enter],
-            classNames[Animation.caption_before_enter],
-          );
-        }
-
-        const weeksEl = queryWeeksEl(currentMonthElSnapshot);
-        if (weeksEl) {
-          weeksEl.classList.remove(
-            classNames[Animation.weeks_after_enter],
-            classNames[Animation.weeks_before_enter],
-          );
-        }
+        // A re-render can occur mid-transition without changing the month.
+        // Clear both directions so the next exit starts with a clean snapshot.
+        queryCaptionEl(currentMonthElSnapshot)?.classList.remove(
+          ...captionAfter,
+          ...captionBefore,
+        );
+        queryWeeksEl(currentMonthElSnapshot)?.classList.remove(
+          ...weeksAfter,
+          ...weeksBefore,
+        );
       });
 
       previousRootElSnapshotRef.current = rootElSnapshot;
@@ -185,12 +182,12 @@ export function useAnimation(
         currentMonthEl.style.overflow = "hidden";
         const captionEl = queryCaptionEl(currentMonthEl);
         if (captionEl) {
-          captionEl.classList.add(captionAnimationClass);
+          captionEl.classList.add(...captionClasses);
         }
 
         const weeksEl = queryWeeksEl(currentMonthEl);
         if (weeksEl) {
-          weeksEl.classList.add(weeksAnimationClass);
+          weeksEl.classList.add(...weeksClasses);
         }
         // animate new displayed month end
 
@@ -205,10 +202,10 @@ export function useAnimation(
           }
 
           if (captionEl) {
-            captionEl.classList.remove(captionAnimationClass);
+            captionEl.classList.remove(...captionClasses);
           }
           if (weeksEl) {
-            weeksEl.classList.remove(weeksAnimationClass);
+            weeksEl.classList.remove(...weeksClasses);
           }
           currentMonthEl.style.position = "";
           currentMonthEl.style.overflow = "";

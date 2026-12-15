@@ -53,6 +53,54 @@ describe("useAnimation", () => {
   });
 
   describe("animate prop is true", () => {
+    describe("with custom enter classes", () => {
+      beforeEach(() => {
+        render(
+          <DayPicker
+            animate
+            classNames={{
+              caption_after_enter: "slide enter",
+              weeks_after_enter: "",
+            }}
+          />,
+        );
+      });
+
+      test("renders the initial month", () => {
+        expect(getMonthCaptionContainers()[0]).toHaveTextContent(
+          "February 2025",
+        );
+      });
+
+      describe("when navigating forward", () => {
+        beforeEach(async () => {
+          await user.click(nextButton());
+        });
+
+        test("applies both caption classes", () => {
+          expect(getMonthCaptionContainers()[1]).toHaveClass("slide", "enter");
+        });
+
+        test("keeps the weeks free of extra classes", () => {
+          expect(getMonthWeeksContainers()[1]).toHaveClass("rdp-weeks", {
+            exact: true,
+          });
+        });
+
+        test("removes both caption classes after the transition", () => {
+          getMonthCaptionContainers()[0].dispatchEvent(
+            new Event("animationend"),
+          );
+          expect(getMonthCaptionContainers()[0]).toHaveClass(
+            "rdp-month_caption",
+            {
+              exact: true,
+            },
+          );
+        });
+      });
+    });
+
     describe("when rendering two months", () => {
       beforeEach(() => {
         render(<DayPicker animate={true} numberOfMonths={2} />);
