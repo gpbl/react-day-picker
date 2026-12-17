@@ -128,13 +128,16 @@ describe("DateLib calendar days in a time zone", () => {
 
     for (let day = 0; day < 365; day++) {
       const date = new TZDate(2025, 0, 1 + day, zone);
+      const lateEvening = new TZDate(2025, 0, 1 + day, 23, 30, zone);
 
-      expect(zoneDateLib.differenceInCalendarDays(date, reference)).toBe(
-        differenceInCalendarDays(date, reference),
-      );
-      expect(zoneDateLib.isSameDay(date, reference)).toBe(
-        isSameDay(date, reference),
-      );
+      for (const otherDate of [reference, lateEvening]) {
+        expect(zoneDateLib.differenceInCalendarDays(date, otherDate)).toBe(
+          differenceInCalendarDays(date, otherDate),
+        );
+        expect(zoneDateLib.isSameDay(date, otherDate)).toBe(
+          isSameDay(date, otherDate),
+        );
+      }
     }
   });
 
@@ -150,16 +153,18 @@ describe("DateLib calendar days in a time zone", () => {
     );
   });
 
-  test("compares dates in different time zones as date-fns does", () => {
-    // 8:00 on January 2 in Tokyo is 18:00 on January 1 in New York.
-    const tokyoMorning = new TZDate(2025, 0, 2, 8, 0, "Asia/Tokyo");
-    const newYorkNoon = new TZDate(2025, 0, 1, 12, 0, timeZone);
+  test.each([
+    ["a date in another time zone", new TZDate(2025, 0, 2, 8, 0, "Asia/Tokyo")],
+    ["a plain Date", new Date(2025, 0, 2, 8, 0)],
+  ])("compares %s as date-fns does", (_, otherDate) => {
+    // 21:00 on January 1 in New York is already January 2 in UTC and in Tokyo.
+    const newYorkEvening = new TZDate(2025, 0, 1, 21, 0, timeZone);
 
-    expect(dateLib.isSameDay(tokyoMorning, newYorkNoon)).toBe(
-      isSameDay(tokyoMorning, newYorkNoon),
+    expect(dateLib.isSameDay(otherDate, newYorkEvening)).toBe(
+      isSameDay(otherDate, newYorkEvening),
     );
-    expect(dateLib.differenceInCalendarDays(tokyoMorning, newYorkNoon)).toBe(
-      differenceInCalendarDays(tokyoMorning, newYorkNoon),
+    expect(dateLib.differenceInCalendarDays(otherDate, newYorkEvening)).toBe(
+      differenceInCalendarDays(otherDate, newYorkEvening),
     );
   });
 });

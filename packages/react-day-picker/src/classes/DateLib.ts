@@ -570,7 +570,11 @@ export class DateLib {
       return this.overrides.isSameDay(dateLeft, dateRight);
     }
     if (areTZDatesInSameZone(dateLeft, dateRight)) {
-      return differenceInCalendarDaysInTimeZone(dateLeft, dateRight) === 0;
+      return (
+        dateLeft.getFullYear() === dateRight.getFullYear() &&
+        dateLeft.getMonth() === dateRight.getMonth() &&
+        dateLeft.getDate() === dateRight.getDate()
+      );
     }
     return isSameDay(dateLeft, dateRight);
   };
@@ -726,6 +730,8 @@ export class DateLib {
  * Their date fields are then already in that time zone, so calendar days can be
  * compared from the fields. date-fns converts each `TZDate` again, which looks
  * up the time zone offset with `Intl` many times per comparison.
+ *
+ * See https://github.com/gpbl/react-day-picker/issues/2845
  */
 function areTZDatesInSameZone(dateLeft: Date, dateRight: Date): boolean {
   return (
