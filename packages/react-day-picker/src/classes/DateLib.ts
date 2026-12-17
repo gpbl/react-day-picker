@@ -4,6 +4,7 @@ import { addDays } from "date-fns/addDays";
 import { addMonths } from "date-fns/addMonths";
 import { addWeeks } from "date-fns/addWeeks";
 import { addYears } from "date-fns/addYears";
+import { millisecondsInDay } from "date-fns/constants";
 import { differenceInCalendarDays } from "date-fns/differenceInCalendarDays";
 import { differenceInCalendarMonths } from "date-fns/differenceInCalendarMonths";
 import { eachMonthOfInterval } from "date-fns/eachMonthOfInterval";
@@ -331,9 +332,13 @@ export class DateLib {
    * @returns The number of calendar days between the dates.
    */
   differenceInCalendarDays = (dateLeft: Date, dateRight: Date): number => {
-    return this.overrides?.differenceInCalendarDays
-      ? this.overrides.differenceInCalendarDays(dateLeft, dateRight)
-      : differenceInCalendarDays(dateLeft, dateRight);
+    if (this.overrides?.differenceInCalendarDays) {
+      return this.overrides.differenceInCalendarDays(dateLeft, dateRight);
+    }
+    if (areTZDatesInSameZone(dateLeft, dateRight)) {
+      return differenceInCalendarDaysInTimeZone(dateLeft, dateRight);
+    }
+    return differenceInCalendarDays(dateLeft, dateRight);
   };
 
   /**
@@ -561,9 +566,13 @@ export class DateLib {
    * @returns True if the dates are on the same day.
    */
   isSameDay = (dateLeft: Date, dateRight: Date): boolean => {
-    return this.overrides?.isSameDay
-      ? this.overrides.isSameDay(dateLeft, dateRight)
-      : isSameDay(dateLeft, dateRight);
+    if (this.overrides?.isSameDay) {
+      return this.overrides.isSameDay(dateLeft, dateRight);
+    }
+    if (areTZDatesInSameZone(dateLeft, dateRight)) {
+      return differenceInCalendarDaysInTimeZone(dateLeft, dateRight) === 0;
+    }
+    return isSameDay(dateLeft, dateRight);
   };
 
   /**
@@ -710,6 +719,47 @@ export class DateLib {
       : startOfYear(date);
   };
 }
+
+/**
+ * Checks if both dates are {@link TZDate} instances in the same time zone.
+ *
+ * Their date fields are then already in that time zone, so calendar days can be
+ * compared from the fields. date-fns converts each `TZDate` again, which looks
+ * up the time zone offset with `Intl` many times per comparison.
+ */
+function areTZDatesInSameZone(dateLeft: Date, dateRight: Date): boolean {
+  return (
+    dateLeft instanceof TZDate &&
+    dateRight instanceof TZDate &&
+    dateLeft.timeZone === dateRight.timeZone
+  );
+}
+
+/** Returns the calendar days between two dates from their date fields. */
+function differenceInCalendarDaysInTimeZone(
+  dateLeft: Date,
+  dateRight: Date,
+): number {
+  return (
+    (getCalendarDayTime(dateLeft) - getCalendarDayTime(dateRight)) /
+    millisecondsInDay
+  );
+}
+
+/**
+ * Returns the UTC midnight time of the date's calendar day. Uses
+ * `setUTCFullYear` because `Date.UTC` reads years 0–99 as 1900–1999.
+ */
+function getCalendarDayTime(date: Date): number {
+  const calendarDay = new Date(0);
+  calendarDay.setUTCFullYear(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate(),
+  );
+  return calendarDay.getTime();
+}
+
 /** The default locale (English). */
 export { enUS as defaultLocale } from "../locale/en-US.js";
 

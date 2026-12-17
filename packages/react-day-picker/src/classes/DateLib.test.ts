@@ -1,3 +1,7 @@
+import { TZDate } from "@date-fns/tz";
+import { differenceInCalendarDays } from "date-fns/differenceInCalendarDays";
+import { isSameDay } from "date-fns/isSameDay";
+
 import type { Numerals } from "../types/shared.js";
 import { DateLib } from "./DateLib.js";
 
@@ -76,5 +80,86 @@ describe("DateLib overrides", () => {
     dateLib.endOfWeek(date, { weekStartsOn: 0 });
 
     expect(endOfWeek).toHaveBeenCalledWith(date, { weekStartsOn: 0 });
+  });
+
+  test("uses the day comparison overrides for dates in the same time zone", () => {
+    const isSameDayOverride = jest.fn(() => false);
+    const differenceInCalendarDaysOverride = jest.fn(() => 5);
+    const dateLib = new DateLib(
+      { timeZone: "America/New_York" },
+      {
+        isSameDay: isSameDayOverride,
+        differenceInCalendarDays: differenceInCalendarDaysOverride,
+      },
+    );
+    const date = new TZDate(2025, 0, 15, "America/New_York");
+
+    expect(dateLib.isSameDay(date, date)).toBe(false);
+    expect(dateLib.differenceInCalendarDays(date, date)).toBe(5);
+    expect(isSameDayOverride).toHaveBeenCalledWith(date, date);
+    expect(differenceInCalendarDaysOverride).toHaveBeenCalledWith(date, date);
+  });
+});
+
+describe("DateLib calendar days in a time zone", () => {
+  const timeZone = "America/New_York";
+  const dateLib = new DateLib({ timeZone });
+
+  test("compares the calendar day in the time zone", () => {
+    // 23:30 in New York is already the next day in UTC.
+    const lateEvening = new TZDate(2025, 10, 2, 23, 30, timeZone);
+    const earlyMorning = new TZDate(2025, 10, 2, 0, 15, timeZone);
+    const nextMorning = new TZDate(2025, 10, 3, 0, 30, timeZone);
+
+    expect(dateLib.isSameDay(lateEvening, earlyMorning)).toBe(true);
+    expect(dateLib.isSameDay(lateEvening, nextMorning)).toBe(false);
+    expect(dateLib.differenceInCalendarDays(nextMorning, lateEvening)).toBe(1);
+  });
+
+  test.each([
+    "America/New_York",
+    "America/Santiago",
+    "Asia/Kolkata",
+    "Australia/Lord_Howe",
+    "Pacific/Chatham",
+  ])("matches date-fns for every day of a year in %s", (zone) => {
+    const zoneDateLib = new DateLib({ timeZone: zone });
+    const reference = new TZDate(2025, 5, 15, 22, 45, zone);
+
+    for (let day = 0; day < 365; day++) {
+      const date = new TZDate(2025, 0, 1 + day, zone);
+
+      expect(zoneDateLib.differenceInCalendarDays(date, reference)).toBe(
+        differenceInCalendarDays(date, reference),
+      );
+      expect(zoneDateLib.isSameDay(date, reference)).toBe(
+        isSameDay(date, reference),
+      );
+    }
+  });
+
+  test("counts calendar days from the year 99 to the year 100", () => {
+    // `new TZDate(99, …)` would mean 1999, as with `new Date(99, …)`.
+    const lastDayOf99 = new TZDate(2025, 0, 1, timeZone);
+    lastDayOf99.setFullYear(99, 11, 31);
+    const firstDayOf100 = new TZDate(2025, 0, 1, timeZone);
+    firstDayOf100.setFullYear(100, 0, 1);
+
+    expect(dateLib.differenceInCalendarDays(firstDayOf100, lastDayOf99)).toBe(
+      1,
+    );
+  });
+
+  test("compares dates in different time zones as date-fns does", () => {
+    // 8:00 on January 2 in Tokyo is 18:00 on January 1 in New York.
+    const tokyoMorning = new TZDate(2025, 0, 2, 8, 0, "Asia/Tokyo");
+    const newYorkNoon = new TZDate(2025, 0, 1, 12, 0, timeZone);
+
+    expect(dateLib.isSameDay(tokyoMorning, newYorkNoon)).toBe(
+      isSameDay(tokyoMorning, newYorkNoon),
+    );
+    expect(dateLib.differenceInCalendarDays(tokyoMorning, newYorkNoon)).toBe(
+      differenceInCalendarDays(tokyoMorning, newYorkNoon),
+    );
   });
 });
