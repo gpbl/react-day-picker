@@ -1,5 +1,5 @@
-import { DayPicker } from "@daypicker/react";
-import React from "react";
+import { DayPicker, TZDate } from "@daypicker/react";
+import React, { act } from "react";
 import { dateButton, grid } from "@/test/elements";
 import { render, screen, within } from "@/test/render";
 import { user } from "@/test/user";
@@ -87,6 +87,20 @@ describe("TimeZoneNoonSafe navigation", () => {
       expect(getLastDayRowCells()).toHaveLength(7);
     });
   });
+});
+
+test.each([
+  ["{PageDown}", "2023-01-31", "2023-02-28"],
+  ["{PageUp}", "2024-03-31", "2024-02-29"],
+  ["{Shift>}{PageDown}{/Shift}", "2024-02-29", "2025-02-28"],
+])("%s moves focus from %s to %s with noonSafe", async (key, start, end) => {
+  const from = new TZDate(start, "UTC");
+  render(
+    <DayPicker mode="single" defaultMonth={from} timeZone="UTC" noonSafe />,
+  );
+  act(() => dateButton(from).focus());
+  await user.keyboard(key);
+  expect(dateButton(new TZDate(end, "UTC"))).toHaveFocus();
 });
 
 test("year dropdown starts at the startMonth year", () => {

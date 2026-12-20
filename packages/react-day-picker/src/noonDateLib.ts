@@ -48,6 +48,16 @@ export function createNoonOverrides(
     );
   };
 
+  const addMonths = (date: Date, amount: number): TZDate => {
+    const base = toNoonTZDate(date);
+    const month = base.getMonth() + amount;
+    // Measure the target month in UTC so a skipped local day cannot change its length.
+    const end = new Date(0);
+    end.setUTCFullYear(base.getFullYear(), month + 1, 0);
+    base.setMonth(month, Math.min(base.getDate(), end.getUTCDate()));
+    return base;
+  };
+
   // Convert a value into a host `Date` that represents the same calendar day
   // as the target-zone noon. This is useful for helpers (e.g., date-fns week
   // utilities) that expect local `Date` instances rather than `TZDate`s.
@@ -169,17 +179,9 @@ export function createNoonOverrides(
       return base;
     },
 
-    addMonths: (date, amount) => {
-      const base = toNoonTZDate(date);
-      base.setMonth(base.getMonth() + amount);
-      return base;
-    },
+    addMonths,
 
-    addYears: (date, amount) => {
-      const base = toNoonTZDate(date);
-      base.setFullYear(base.getFullYear() + amount);
-      return base;
-    },
+    addYears: (date, amount) => addMonths(date, amount * 12),
 
     eachYearOfInterval: (interval) => {
       const start = toNoonTZDate(interval.start);
