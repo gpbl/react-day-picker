@@ -23,7 +23,11 @@ export const arEG: DayPickerLocale = {
     labelMonthDropdown: "اختر الشهر",
     labelNext: "اذهب إلى الشهر التالي",
     labelPrevious: "اذهب إلى الشهر السابق",
-    labelWeekNumber: (weekNumber: number) => `الأسبوع ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `الأسبوع ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "اختر السنة",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

@@ -23,7 +23,11 @@ export const ro: DayPickerLocale = {
     labelMonthDropdown: "Alege luna",
     labelNext: "Mergi la luna următoare",
     labelPrevious: "Mergi la luna anterioară",
-    labelWeekNumber: (weekNumber: number) => `Săptămâna ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Săptămâna ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Alege anul",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

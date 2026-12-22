@@ -23,7 +23,11 @@ export const kk: DayPickerLocale = {
     labelMonthDropdown: "Айды таңдаңыз",
     labelNext: "Келесі айға өту",
     labelPrevious: "Алдыңғы айға өту",
-    labelWeekNumber: (weekNumber: number) => `Апта ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Апта ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Жылды таңдаңыз",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

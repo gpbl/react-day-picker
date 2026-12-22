@@ -23,7 +23,11 @@ export const az: DayPickerLocale = {
     labelMonthDropdown: "Ayı seçin",
     labelNext: "Növbəti aya keç",
     labelPrevious: "Əvvəlki aya keç",
-    labelWeekNumber: (weekNumber: number) => `Həftə ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Həftə ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "İli seçin",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

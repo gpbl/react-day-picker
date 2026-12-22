@@ -23,7 +23,11 @@ export const te: DayPickerLocale = {
     labelMonthDropdown: "నెలను ఎంచుకోండి",
     labelNext: "తదుపరి నెలకు వెళ్లండి",
     labelPrevious: "మునుపటి నెలకు వెళ్లండి",
-    labelWeekNumber: (weekNumber: number) => `వారం ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `వారం ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "సంవత్సరాన్ని ఎంచుకోండి",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

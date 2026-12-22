@@ -23,7 +23,11 @@ export const eu: DayPickerLocale = {
     labelMonthDropdown: "Hautatu hilabetea",
     labelNext: "Joan hurrengo hilabetera",
     labelPrevious: "Joan aurreko hilabetera",
-    labelWeekNumber: (weekNumber: number) => `Astea ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Astea ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Hautatu urtea",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

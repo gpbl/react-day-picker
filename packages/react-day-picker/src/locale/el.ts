@@ -23,7 +23,11 @@ export const el: DayPickerLocale = {
     labelMonthDropdown: "Επιλέξτε μήνα",
     labelNext: "Μετάβαση στον επόμενο μήνα",
     labelPrevious: "Μετάβαση στον προηγούμενο μήνα",
-    labelWeekNumber: (weekNumber: number) => `Εβδομάδα ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Εβδομάδα ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Επιλέξτε έτος",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),
