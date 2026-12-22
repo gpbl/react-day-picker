@@ -27,7 +27,11 @@ export const faIRJalali: DayPickerLocale = {
     labelMonthDropdown: "ماه را انتخاب کنید",
     labelNext: "رفتن به ماه بعد",
     labelPrevious: "رفتن به ماه قبل",
-    labelWeekNumber: (weekNumber: number) => `هفته ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `هفته ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "سال را انتخاب کنید",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options, dateFnsJalali)).formatMonthYear(date),

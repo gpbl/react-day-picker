@@ -23,7 +23,11 @@ export const lb: DayPickerLocale = {
     labelMonthDropdown: "Mount auswielen",
     labelNext: "Op de nächste Mount",
     labelPrevious: "Op de virdrun Mount",
-    labelWeekNumber: (weekNumber: number) => `Woch ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Woch ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Joer auswielen",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

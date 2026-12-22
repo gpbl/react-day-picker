@@ -23,7 +23,11 @@ export const se: DayPickerLocale = {
     labelMonthDropdown: "Vállje mánnu",
     labelNext: "Mana boahtte mánu",
     labelPrevious: "Mana ovddit mánu",
-    labelWeekNumber: (weekNumber: number) => `Vahkku ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Vahkku ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Vállje jahki",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

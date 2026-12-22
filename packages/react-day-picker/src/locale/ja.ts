@@ -23,7 +23,11 @@ export const ja: DayPickerLocale = {
     labelMonthDropdown: "月を選択",
     labelNext: "次の月へ",
     labelPrevious: "前の月へ",
-    labelWeekNumber: (weekNumber: number) => `第${weekNumber}週`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `第${dateLib?.formatNumber(weekNumber) ?? weekNumber}週`,
     labelYearDropdown: "年を選択",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

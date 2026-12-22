@@ -23,7 +23,11 @@ export const mt: DayPickerLocale = {
     labelMonthDropdown: "Agħżel ix-xahar",
     labelNext: "Mur għax-xahar li jmiss",
     labelPrevious: "Mur għax-xahar ta' qabel",
-    labelWeekNumber: (weekNumber: number) => `Ġimgħa ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Ġimgħa ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Agħżel is-sena",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

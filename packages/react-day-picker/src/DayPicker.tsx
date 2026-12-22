@@ -679,9 +679,11 @@ export function DayPicker(initialProps: DayPickerProps) {
                             <components.WeekNumber
                               week={week}
                               style={styles?.[UI.WeekNumber]}
-                              aria-label={labelWeekNumber(week.weekNumber, {
-                                locale,
-                              })}
+                              aria-label={labelWeekNumber(
+                                week.weekNumber,
+                                dateLib.options,
+                                dateLib,
+                              )}
                               className={classNames[UI.WeekNumber]}
                               scope="row"
                               role="rowheader"

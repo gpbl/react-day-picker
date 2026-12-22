@@ -23,7 +23,11 @@ export const hi: DayPickerLocale = {
     labelMonthDropdown: "महीना चुनें",
     labelNext: "अगले महीने पर जाएं",
     labelPrevious: "पिछले महीने पर जाएं",
-    labelWeekNumber: (weekNumber: number) => `सप्ताह ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `सप्ताह ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "वर्ष चुनें",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),
