@@ -161,7 +161,6 @@ export function DayPicker(initialProps: DayPickerProps) {
     captionLayout,
     mode,
     navLayout,
-    numberOfMonths = 1,
     onDayBlur,
     onDayClick,
     onDayFocus,
@@ -583,7 +582,7 @@ export function DayPicker(initialProps: DayPickerProps) {
                 </components.MonthCaption>
                 {navLayout === "around" &&
                   !props.hideNavigation &&
-                  displayIndex === numberOfMonths - 1 && (
+                  displayIndex === months.length - 1 && (
                     <components.NextMonthButton
                       type="button"
                       className={classNames[UI.NextMonthButton]}
@@ -602,7 +601,7 @@ export function DayPicker(initialProps: DayPickerProps) {
                       />
                     </components.NextMonthButton>
                   )}
-                {displayIndex === numberOfMonths - 1 &&
+                {displayIndex === months.length - 1 &&
                   navLayout === "after" &&
                   !props.hideNavigation && (
                     <components.Nav

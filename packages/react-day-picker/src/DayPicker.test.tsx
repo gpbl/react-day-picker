@@ -1002,4 +1002,27 @@ describe("when navLayout is set", () => {
       expect(nav().previousSibling).toHaveTextContent("February 2024");
     });
   });
+  describe("when the last page displays fewer months than `numberOfMonths`", () => {
+    const props = {
+      defaultMonth: new Date(2024, 0, 1),
+      startMonth: new Date(2024, 0, 1),
+      endMonth: new Date(2024, 2, 1),
+      numberOfMonths: 2,
+      pagedNavigation: true,
+    };
+    test("keeps the navigation when navLayout is set to 'after'", async () => {
+      render(<DayPicker {...props} navLayout="after" />);
+      await user.click(nextButton());
+      expect(grid("March 2024")).toBeInTheDocument();
+      expect(nav().previousSibling).toHaveTextContent("March 2024");
+      await user.click(previousButton());
+      expect(grid("January 2024")).toBeInTheDocument();
+    });
+    test("keeps the \"next\" button when navLayout is set to 'around'", async () => {
+      render(<DayPicker {...props} navLayout="around" />);
+      await user.click(nextButton());
+      expect(nextButton().previousSibling).toHaveTextContent("March 2024");
+      expect(nextButton()).toHaveAttribute("aria-disabled", "true");
+    });
+  });
 });
