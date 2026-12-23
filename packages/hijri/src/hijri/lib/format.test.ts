@@ -1,3 +1,4 @@
+import { TZDate } from "@date-fns/tz";
 import { enGB } from "date-fns/locale/en-GB";
 import { DateLib } from "../../classes/DateLib.js";
 import { enUS } from "../../locale/en-US.js";
@@ -99,5 +100,16 @@ describe("hijri format", () => {
     test("formats time tokens without throwing", () => {
       expect(format(ramadanDate, "hh:mm a", { locale: enUS })).toMatch(/\d/);
     });
+  });
+
+  test("formats dates in their own time zone", () => {
+    const date = new TZDate(2025, 2, 1, 0, 30, "Pacific/Kiritimati");
+
+    expect(format(date, "cccc", { locale: enUS })).toBe("Saturday");
+    expect(format(date, "PPPP", { locale: enUS })).toBe(
+      "Saturday, Ramadan 1, 1446 AH",
+    );
+    expect(format(date, "LLLL y", { locale: enUS })).toBe("Ramadan 1446");
+    expect(format(date, "hh:mm a", { locale: enUS })).toBe("12:30 AM");
   });
 });

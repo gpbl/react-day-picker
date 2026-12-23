@@ -90,4 +90,12 @@ describe("Ethiopic DayPicker", () => {
     expect(yearText).toBeDefined();
     expect(yearText?.includes("/")).toBe(false);
   });
+
+  test("labels weekdays in the calendar's time zone", () => {
+    render(<DayPicker locale={enUS} dir="ltr" timeZone="Pacific/Kiritimati" />);
+
+    const headers = grid().querySelectorAll("thead th");
+    expect(headers[0]).toHaveAttribute("aria-label", "Monday");
+    expect(headers[6]).toHaveAttribute("aria-label", "Sunday");
+  });
 });
