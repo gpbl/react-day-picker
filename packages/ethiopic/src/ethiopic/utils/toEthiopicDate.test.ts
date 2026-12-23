@@ -1,3 +1,4 @@
+import { TZDate } from "@date-fns/tz";
 import { toEthiopicDate } from "./toEthiopicDate";
 
 describe("toEthiopicDate", () => {
@@ -62,6 +63,16 @@ describe("toEthiopicDate", () => {
       year: 1792,
       month: 10,
       day: 9,
+    });
+  });
+
+  const timeZones = ["America/New_York", "Asia/Riyadh", "Pacific/Kiritimati"];
+
+  test.each(timeZones)("converts the date shown in %s", (timeZone) => {
+    expect(toEthiopicDate(new TZDate(2024, 8, 11, timeZone))).toEqual({
+      year: 2017,
+      month: 1,
+      day: 1,
     });
   });
 });

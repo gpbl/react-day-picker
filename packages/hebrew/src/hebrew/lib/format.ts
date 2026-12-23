@@ -4,6 +4,7 @@ import type { DateLibOptions } from "../../classes/DateLib.js";
 import { getMonthCode } from "../utils/calendarMath.js";
 import { toHebrewDate } from "../utils/dateConversion.js";
 import { hebrewMonthNumber } from "../utils/serial.js";
+import { toUTCFields } from "../utils/toUTCFields.js";
 
 const fallbackMonthNames: Record<string, { en: string; he: string }> = {
   tishrei: { en: "Tishrei", he: "תשרי" },
@@ -62,7 +63,8 @@ const formatMonthName = (date: Date, localeCode: string): string => {
     return new Intl.DateTimeFormat(localeCode, {
       month: "long",
       calendar: "hebrew",
-    }).format(date);
+      timeZone: "UTC",
+    }).format(toUTCFields(date));
   } catch {
     const code = getMonthCodeForDate(date);
     const isHebrew = localeCode.startsWith("he");
@@ -79,7 +81,8 @@ const formatWeekdayName = (
     return new Intl.DateTimeFormat(localeCode, {
       weekday: width,
       calendar: "hebrew",
-    }).format(date);
+      timeZone: "UTC",
+    }).format(toUTCFields(date));
   } catch {
     const index = date.getDay();
     const isHebrew = localeCode.startsWith("he");
@@ -98,7 +101,8 @@ const formatDateStyle = (
     return new Intl.DateTimeFormat(localeCode, {
       dateStyle: style,
       calendar: "hebrew",
-    }).format(date);
+      timeZone: "UTC",
+    }).format(toUTCFields(date));
   } catch {
     const hebrew = toHebrewDate(date);
     const month = formatMonthName(date, localeCode);
@@ -124,7 +128,8 @@ const buildTimeFormat = (
     hour: "numeric",
     minute: "numeric",
     hour12,
-  }).format(date);
+    timeZone: "UTC",
+  }).format(toUTCFields(date));
 };
 
 /** Hebrew calendar formatting override. */
