@@ -45,6 +45,39 @@ describe("addToRange", () => {
     expect(range).toEqual({ from: from, to: date });
   });
 
+  test("add a date to a range with only the end date with earlier date", () => {
+    const to = new Date(2022, 0, 2);
+    const date = new Date(2022, 0, 1);
+    const range = addToRange(date, { from: undefined, to });
+    expect(range).toEqual({ from: date, to });
+  });
+
+  test("add a date to a range with only the end date with later date", () => {
+    const to = new Date(2022, 0, 1);
+    const date = new Date(2022, 0, 2);
+    const range = addToRange(date, { from: undefined, to });
+    expect(range).toEqual({ from: to, to: date });
+  });
+
+  test("add a date to a range with only the end date with same end date and min = 0", () => {
+    const date = new Date(2022, 0, 1);
+    const range = addToRange(date, { from: undefined, to: date });
+    expect(range).toEqual({ from: date, to: date });
+  });
+
+  test("add a date to a range with only the end date with same end date and min > 0", () => {
+    const date = new Date(2022, 0, 1);
+    const range = addToRange(date, { from: undefined, to: date }, 1, 0, false);
+    expect(range).toEqual({ from: date, to: undefined });
+  });
+
+  test("when exceeding max from a range with only the end date, set the start of the range", () => {
+    const to = new Date(2022, 0, 4);
+    const date = new Date(2022, 0, 1);
+    const range = addToRange(date, { from: undefined, to }, 0, 2, false);
+    expect(range).toEqual({ from: date, to: undefined });
+  });
+
   test("preserves Date endpoint instances when completing a range", () => {
     const from = new Date(2022, 0, 1);
     const date = new Date(2022, 0, 2);

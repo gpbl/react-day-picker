@@ -272,6 +272,26 @@ describe("useRange", () => {
     expect(result.current.selected).toBe(selectedRange);
   });
 
+  test("calls onSelect with the completed range when only the end date is selected", () => {
+    const mockOnSelect = jest.fn();
+    const to = new Date(2023, 9, 5);
+    const date = new Date(2023, 9, 1);
+    const props: DayPickerProps = {
+      mode: "range",
+      required: true,
+      selected: { from: undefined, to },
+      onSelect: mockOnSelect,
+    };
+
+    const { result } = renderHook(() => useRange(props, defaultDateLib));
+
+    act(() => {
+      result.current.select?.(date, {}, {} as React.MouseEvent);
+    });
+
+    expect(mockOnSelect).toHaveBeenCalledWith({ from: date, to }, date, {}, {});
+  });
+
   test("uses the internally selected value when onSelect is not provided", () => {
     const initialSelectedRange = {
       from: new Date(2023, 9, 1),
