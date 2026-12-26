@@ -166,9 +166,9 @@ export interface PropsBase {
    * - `dropdown-years`: Displays a dropdown only for the year navigation.
    *
    * **Note:** By default, showing the dropdown will set the {@link startMonth}
-   * to 100 years ago and {@link endMonth} to the end of the current year. You
-   * can override this behavior by explicitly setting `startMonth` and
-   * `endMonth`.
+   * to 100 years ago and {@link endMonth} to the end of the current year, or of
+   * the `startMonth` year if later. You can override this behavior by
+   * explicitly setting `startMonth` and `endMonth`.
    *
    * @see https://daypicker.dev/docs/customization#caption-layouts
    */

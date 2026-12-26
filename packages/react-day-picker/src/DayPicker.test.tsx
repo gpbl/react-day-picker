@@ -7,6 +7,7 @@ import {
   nav,
   nextButton,
   previousButton,
+  yearDropdown,
 } from "@/test/elements";
 import { act, fireEvent, render, screen } from "@/test/render";
 import { setTestTime } from "@/test/setTestTime";
@@ -833,6 +834,21 @@ test("places the year dropdown before the month dropdown for year-first locales"
   expect(combos[1]).toHaveAccessibleName(
     ja.labels?.labelMonthDropdown as string,
   );
+});
+
+test.each([
+  "dropdown" as const,
+  "dropdown-years" as const,
+])('renders a "startMonth" after the current year with captionLayout "%s"', (captionLayout) => {
+  render(
+    <DayPicker
+      captionLayout={captionLayout}
+      today={new Date(2026, 11, 26)}
+      startMonth={new Date(2027, 0)}
+    />,
+  );
+  expect(grid("January 2027")).toBeInTheDocument();
+  expect(yearDropdown()).toHaveValue("2027");
 });
 
 describe("when using dropdowns with numberOfMonths > 1 (issue #2741)", () => {
