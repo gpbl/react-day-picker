@@ -1,3 +1,4 @@
+import { createEvent, fireEvent } from "@testing-library/react";
 import {
   addDays,
   addMonths,
@@ -59,6 +60,19 @@ describe.each(["ltr", "rtl"])("when text direction is %s", (dir: string) => {
     beforeEach(() => act(() => dateButton(day).focus()));
     test("the day button should be focused", () => {
       expect(activeElement()).toBe(dateButton(day));
+    });
+    test.each([
+      ["Alt", { altKey: true }],
+      ["Ctrl", { ctrlKey: true }],
+      ["Meta", { metaKey: true }],
+    ])("should leave %s + Arrow Left to the browser", (_, modifier) => {
+      const event = createEvent.keyDown(dateButton(day), {
+        key: "ArrowLeft",
+        ...modifier,
+      });
+      fireEvent(dateButton(day), event);
+      expect(event.defaultPrevented).toBe(false);
+      expect(dateButton(day)).toHaveFocus();
     });
     describe("when the Arrow Left is pressed", () => {
       beforeEach(() => user.type(activeElement(), "{arrowleft}"));

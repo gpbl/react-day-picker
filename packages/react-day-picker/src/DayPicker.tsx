@@ -300,7 +300,9 @@ export function DayPicker(initialProps: DayPickerProps) {
         Home: ["startOfWeek", "before"],
         End: ["endOfWeek", "after"],
       };
-      if (keyMap[e.key]) {
+      // Leave browser shortcuts such as Alt + Arrow Left alone.
+      const isShortcut = e.altKey || e.ctrlKey || e.metaKey;
+      if (keyMap[e.key] && !isShortcut) {
         e.preventDefault();
         e.stopPropagation();
         const [moveBy, moveDir] = keyMap[e.key];
