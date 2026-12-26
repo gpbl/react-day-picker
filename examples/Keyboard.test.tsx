@@ -1,4 +1,3 @@
-import { createEvent, fireEvent } from "@testing-library/react";
 import {
   addDays,
   addMonths,
@@ -18,7 +17,7 @@ import {
   nextButton,
   previousButton,
 } from "@/test/elements";
-import { render } from "@/test/render";
+import { fireEvent, render } from "@/test/render";
 import { setTestTime } from "@/test/setTestTime";
 import { user } from "@/test/user";
 import { Keyboard } from "./Keyboard";
@@ -66,12 +65,12 @@ describe.each(["ltr", "rtl"])("when text direction is %s", (dir: string) => {
       ["Ctrl", { ctrlKey: true }],
       ["Meta", { metaKey: true }],
     ])("should leave %s + Arrow Left to the browser", (_, modifier) => {
-      const event = createEvent.keyDown(dateButton(day), {
+      // `fireEvent` returns false when the default action was prevented.
+      const isDefaultAllowed = fireEvent.keyDown(dateButton(day), {
         key: "ArrowLeft",
         ...modifier,
       });
-      fireEvent(dateButton(day), event);
-      expect(event.defaultPrevented).toBe(false);
+      expect(isDefaultAllowed).toBe(true);
       expect(dateButton(day)).toHaveFocus();
     });
     describe("when the Arrow Left is pressed", () => {
