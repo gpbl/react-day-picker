@@ -21,9 +21,12 @@ export function addYears(date: Date, amount: number): Date {
     amount % 4 !== 0
       ? 5
       : etDate.day;
-  return toGregorianDate({
-    month: etDate.month,
-    day: day,
-    year: etDate.year + amount,
-  });
+  return toGregorianDate(
+    {
+      month: etDate.month,
+      day: day,
+      year: etDate.year + amount,
+    },
+    date,
+  );
 }

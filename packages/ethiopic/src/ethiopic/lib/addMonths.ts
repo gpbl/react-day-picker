@@ -25,5 +25,5 @@ export function addMonths(date: Date, amount: number): Date {
   const monthLength = daysInMonth(newMonth, newYear);
   const newDay = Math.min(day, monthLength);
 
-  return toGregorianDate({ year: newYear, month: newMonth, day: newDay });
+  return toGregorianDate({ year: newYear, month: newMonth, day: newDay }, date);
 }

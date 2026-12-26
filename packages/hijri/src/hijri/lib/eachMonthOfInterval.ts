@@ -26,7 +26,10 @@ export function eachMonthOfInterval(interval: Interval): Date[] {
     (currentYear === endYear && currentMonth <= endMonth)
   ) {
     months.push(
-      toGregorianDate({ year: currentYear, monthIndex: currentMonth, day: 1 }),
+      toGregorianDate(
+        { year: currentYear, monthIndex: currentMonth, day: 1 },
+        start,
+      ),
     );
 
     currentMonth += 1;

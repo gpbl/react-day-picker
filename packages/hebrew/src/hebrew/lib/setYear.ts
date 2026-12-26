@@ -26,9 +26,12 @@ export function setYear(date: Date, year: number): Date {
   }
 
   const day = clampHebrewDay(targetYear, targetMonthIndex, hebrew.day);
-  return toGregorianDate({
-    year: targetYear,
-    monthIndex: targetMonthIndex,
-    day,
-  });
+  return toGregorianDate(
+    {
+      year: targetYear,
+      monthIndex: targetMonthIndex,
+      day,
+    },
+    date,
+  );
 }

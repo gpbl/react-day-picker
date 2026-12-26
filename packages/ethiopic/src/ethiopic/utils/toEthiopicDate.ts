@@ -1,4 +1,5 @@
 import { differenceInCalendarDays } from "date-fns/differenceInCalendarDays";
+import { transpose } from "date-fns/transpose";
 
 import type { EthiopicDate } from "./EthiopicDate.js";
 
@@ -18,8 +19,9 @@ export function getDayNoGregorian(date: Date): number {
   adStart.setFullYear(1, 0, 1);
   adStart.setHours(0, 0, 0, 0);
 
-  // Calculate the number of days between the two dates, then add 1.
-  const dayNumber = differenceInCalendarDays(date, adStart) + 1;
+  // Compare civil dates in the same zone without shifting the epoch.
+  const dayNumber =
+    differenceInCalendarDays(transpose(date, adStart), adStart) + 1;
 
   return dayNumber;
 }

@@ -1,4 +1,5 @@
 import type { Interval } from "date-fns";
+import { toDate } from "date-fns/toDate";
 
 import { toEthiopicDate, toGregorianDate } from "../utils/index.js";
 
@@ -12,8 +13,9 @@ import { toEthiopicDate, toGregorianDate } from "../utils/index.js";
  *   the interval
  */
 export function eachMonthOfInterval(interval: Interval): Date[] {
-  const start = toEthiopicDate(new Date(interval.start));
-  const end = toEthiopicDate(new Date(interval.end));
+  const startDate = toDate(interval.start);
+  const start = toEthiopicDate(startDate);
+  const end = toEthiopicDate(toDate(interval.end));
   const dates: Date[] = [];
 
   let currentYear = start.year;
@@ -24,7 +26,10 @@ export function eachMonthOfInterval(interval: Interval): Date[] {
     (currentYear === end.year && currentMonth <= end.month)
   ) {
     dates.push(
-      toGregorianDate({ year: currentYear, month: currentMonth, day: 1 }),
+      toGregorianDate(
+        { year: currentYear, month: currentMonth, day: 1 },
+        startDate,
+      ),
     );
 
     currentMonth++;

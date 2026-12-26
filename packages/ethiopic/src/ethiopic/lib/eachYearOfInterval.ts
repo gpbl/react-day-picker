@@ -1,4 +1,5 @@
 import type { Interval } from "date-fns";
+import { toDate } from "date-fns/toDate";
 
 import { toEthiopicDate, toGregorianDate } from "../utils/index.js";
 
@@ -8,8 +9,9 @@ import { toEthiopicDate, toGregorianDate } from "../utils/index.js";
  * @param interval The interval whose years should be returned.
  */
 export function eachYearOfInterval(interval: Interval): Date[] {
-  const start = toEthiopicDate(new Date(interval.start));
-  const end = toEthiopicDate(new Date(interval.end));
+  const startDate = toDate(interval.start);
+  const start = toEthiopicDate(startDate);
+  const end = toEthiopicDate(toDate(interval.end));
 
   if (end.year < start.year) {
     return [];
@@ -17,7 +19,7 @@ export function eachYearOfInterval(interval: Interval): Date[] {
 
   const years: Date[] = [];
   for (let year = start.year; year <= end.year; year += 1) {
-    years.push(toGregorianDate({ year, month: 1, day: 1 }));
+    years.push(toGregorianDate({ year, month: 1, day: 1 }, startDate));
   }
   return years;
 }

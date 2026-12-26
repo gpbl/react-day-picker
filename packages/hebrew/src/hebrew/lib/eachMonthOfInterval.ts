@@ -17,7 +17,7 @@ export function eachMonthOfInterval(interval: Interval): Date[] {
   const months: Date[] = [];
   for (let index = startIndex; index <= endIndex; index += 1) {
     const hebrew = monthIndexToHebrewDate(index, 1);
-    months.push(toGregorianDate(hebrew));
+    months.push(toGregorianDate(hebrew, startDate));
   }
   return months;
 }

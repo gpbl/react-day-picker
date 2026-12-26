@@ -6,5 +6,5 @@ export function setMonth(date: Date, month: number): Date {
   const baseIndex = monthsSinceEpoch({ year: hebrew.year, monthIndex: 0 });
   const targetIndex = baseIndex + month;
   const target = monthIndexToHebrewDate(targetIndex, hebrew.day);
-  return toGregorianDate(target);
+  return toGregorianDate(target, date);
 }

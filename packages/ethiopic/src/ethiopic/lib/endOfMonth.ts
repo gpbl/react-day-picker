@@ -11,5 +11,5 @@ import { toEthiopicDate, toGregorianDate } from "../utils/index.js";
 export function endOfMonth(date: Date): Date {
   const { year, month } = toEthiopicDate(date);
   const day = daysInMonth(month, year);
-  return toGregorianDate({ year, month, day: day });
+  return toGregorianDate({ year, month, day: day }, date);
 }
