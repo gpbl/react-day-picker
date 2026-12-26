@@ -6,6 +6,7 @@ export function StylingInline() {
     <DayPicker
       styles={{
         month_caption: { color: "red" },
+        today: { backgroundColor: "gold" },
       }}
     />
   );

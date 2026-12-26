@@ -90,3 +90,33 @@ test("applies the most recent modifier style when there are conflicts", () => {
 
   expect(style).toEqual(expectedStyle);
 });
+
+test("merges active day flags and selection styles before modifier overrides", () => {
+  const style = getStyleForModifiers(
+    { today: true, selected: true, disabled: false },
+    {
+      day: { color: "black", padding: 2 },
+      today: { fontWeight: "bold" },
+      selected: { backgroundColor: "blue", color: "white" },
+      disabled: { opacity: 0.5 },
+    },
+    { selected: { color: "yellow" } },
+  );
+
+  expect(style).toEqual({
+    padding: 2,
+    fontWeight: "bold",
+    backgroundColor: "blue",
+    color: "yellow",
+  });
+});
+
+test("does not apply a component style to a custom modifier with the same name", () => {
+  const style = getStyleForModifiers(
+    { footer: true },
+    { footer: { color: "red" } },
+    { footer: { fontWeight: "bold" } },
+  );
+
+  expect(style).toEqual({ fontWeight: "bold" });
+});

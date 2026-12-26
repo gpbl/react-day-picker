@@ -16,3 +16,9 @@ test("the caption should apply the custom style", () => {
     color: "rgb(255, 0, 0)",
   });
 });
+
+test("today should apply the custom style", () => {
+  expect(screen.getByText("25")).toHaveStyle({
+    backgroundColor: "rgb(255, 215, 0)",
+  });
+});
