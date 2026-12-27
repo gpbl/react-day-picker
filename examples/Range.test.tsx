@@ -62,6 +62,14 @@ describe("when a day in the range is clicked", () => {
       test("no day should be selected", () => {
         expect(getAllSelected()).toHaveLength(0);
       });
+      test("keeps the clicked day in the grid tab sequence", () => {
+        expect(dateButton(day)).toHaveFocus();
+        expect(dateButton(day)).toHaveAttribute("tabindex", "0");
+        expect(dateButton(new Date(2020, 5, 1))).toHaveAttribute(
+          "tabindex",
+          "-1",
+        );
+      });
       test("should match the snapshot", () => {
         expect(container).toMatchSnapshot();
       });
