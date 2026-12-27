@@ -367,5 +367,101 @@ describe("useAnimation", () => {
         });
       });
     });
+
+    describe("when the browser reports which elements are animated", () => {
+      const mockAnimations = (selector: string, animation = {}) => {
+        // jsdom does not implement `getAnimations`.
+        HTMLElement.prototype.getAnimations = function (options) {
+          const isAnimated =
+            this.matches(selector) ||
+            (options?.subtree && this.querySelector(selector));
+          const cssAnimation = {
+            animationName: "fade",
+            playState: "running",
+            effect: { getComputedTiming: () => ({ endTime: 300 }) },
+            ...animation,
+          };
+          return isAnimated ? [cssAnimation as unknown as Animation] : [];
+        };
+      };
+
+      const endAnimation = (element: Element) =>
+        element.dispatchEvent(new Event("animationend", { bubbles: true }));
+
+      const renderAndNavigate = async () => {
+        render(<DayPicker animate={true} numberOfMonths={2} />);
+        await user.click(nextButton());
+      };
+
+      afterEach(() => {
+        Reflect.deleteProperty(HTMLElement.prototype, "getAnimations");
+      });
+
+      test("removes the exiting months when nothing is animated", async () => {
+        mockAnimations(":not(*)");
+        await renderAndNavigate();
+        expect(
+          getMonthCaptionContainers().map((caption) => caption.textContent),
+        ).toEqual(["March 2025", "April 2025"]);
+        expect(getRootContainer()).not.toHaveStyle("isolation: isolate");
+      });
+
+      test("waits for the weeks when the caption is not animated", async () => {
+        mockAnimations("[data-animated-weeks]");
+        await renderAndNavigate();
+        expect(getMonthContainers()).toHaveLength(4);
+
+        const [firstWeeks, , secondWeeks] = getMonthWeeksContainers();
+        endAnimation(firstWeeks);
+        endAnimation(secondWeeks);
+        expect(getMonthContainers()).toHaveLength(2);
+      });
+
+      test("waits for an animation inside the caption", async () => {
+        mockAnimations(".rdp-caption_label");
+        await renderAndNavigate();
+        expect(getMonthContainers()).toHaveLength(4);
+
+        const [firstCaption, , secondCaption] = getMonthCaptionContainers();
+        endAnimation(firstCaption.children[0]);
+        endAnimation(secondCaption.children[0]);
+        expect(getMonthContainers()).toHaveLength(2);
+      });
+
+      test.each([
+        [
+          "infinite animations",
+          { effect: { getComputedTiming: () => ({ endTime: Infinity }) } },
+        ],
+        ["paused animations", { playState: "paused" }],
+      ])("does not wait for %s", async (_name, animation) => {
+        mockAnimations(".rdp-caption_label", animation);
+        await renderAndNavigate();
+        expect(getMonthContainers()).toHaveLength(2);
+      });
+
+      describe("when only the first month is animated", () => {
+        beforeEach(async () => {
+          mockAnimations(".rdp-nav + .rdp-month *");
+          await renderAndNavigate();
+        });
+
+        test("removes only the second exiting month", () => {
+          expect(getMonthContainers()).toHaveLength(3);
+        });
+
+        test("keeps the nav above the exiting month", () => {
+          expect(getRootContainer()).toHaveStyle("isolation: isolate");
+          expect(getNavContainers()[0]).toHaveStyle("z-index: 1");
+        });
+
+        test("clears the stacking when the animation ends", () => {
+          endAnimation(getMonthCaptionContainers()[0]);
+          expect(getMonthContainers()).toHaveLength(2);
+          expect(getRootContainer()).not.toHaveStyle("isolation: isolate");
+          expect(getNavContainers()[0]).not.toHaveStyle("z-index: 1");
+        });
+      });
+    });
   });
 });
