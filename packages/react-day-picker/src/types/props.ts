@@ -236,6 +236,7 @@ export interface PropsBase {
   /**
    * Display the weeks in the month following the broadcast calendar. Setting
    * this prop will ignore {@link weekStartsOn} (always Monday) and
+   * {@link firstWeekContainsDate} (always 1), and
    * {@link showOutsideDays} will default to true.
    *
    * @since 9.4.0
