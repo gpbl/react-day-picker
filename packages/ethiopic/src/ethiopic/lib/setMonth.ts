@@ -15,5 +15,5 @@ export function setMonth(date: Date, month: number): Date {
   const { year, day } = toEthiopicDate(date);
   const targetMonth = month + 1; // Convert from zero-based index
   const safeDay = Math.min(day, daysInMonth(targetMonth, year));
-  return toGregorianDate({ year, month: targetMonth, day: safeDay });
+  return toGregorianDate({ year, month: targetMonth, day: safeDay }, date);
 }

@@ -4,9 +4,12 @@ import { getDaysInMonth } from "../utils/daysInMonth.js";
 export function endOfMonth(date: Date): Date {
   const hijri = toHijriDate(date);
   const day = getDaysInMonth(hijri.year, hijri.monthIndex);
-  return toGregorianDate({
-    year: hijri.year,
-    monthIndex: hijri.monthIndex,
-    day,
-  });
+  return toGregorianDate(
+    {
+      year: hijri.year,
+      monthIndex: hijri.monthIndex,
+      day,
+    },
+    date,
+  );
 }

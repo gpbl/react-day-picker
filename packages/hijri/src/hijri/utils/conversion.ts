@@ -1,4 +1,5 @@
 import { gregorianToHijri, hijriToGregorian } from "@tabby_ai/hijri-converter";
+import { transpose } from "date-fns/transpose";
 import {
   clampGregorianDate,
   clampHijriDate,
@@ -23,7 +24,7 @@ export function toHijriDate(date: Date): HijriDate {
 }
 
 /** Convert a Hijri date back to the Gregorian calendar. */
-export function toGregorianDate(hijri: HijriDate): Date {
+export function toGregorianDate(hijri: HijriDate, reference?: Date): Date {
   const clamped = clampHijriDate(hijri);
 
   // hijriToGregorian expects 1-indexed months. Probe down from the candidate
@@ -35,9 +36,10 @@ export function toGregorianDate(hijri: HijriDate): Date {
         month: clamped.monthIndex + 1,
         day,
       });
-      return clampGregorianDate(
+      const date = clampGregorianDate(
         new Date(gregorian.year, gregorian.month - 1, gregorian.day),
       );
+      return reference ? transpose(date, reference) : date;
     } catch {
       // Try a lower day for months that only have 29 days.
     }
@@ -45,5 +47,5 @@ export function toGregorianDate(hijri: HijriDate): Date {
 
   // Fallback to the minimum supported Gregorian date if conversion probing
   // somehow fails for all days.
-  return new Date(GREGORIAN_MIN_DATE);
+  return transpose(GREGORIAN_MIN_DATE, reference ?? GREGORIAN_MIN_DATE);
 }

@@ -22,9 +22,12 @@ export function setMonth(date: Date, monthIndex: number): Date {
   const daysInTargetMonth = getDaysInMonth(targetYear, targetMonth);
   const day = Math.min(hijri.day, daysInTargetMonth);
 
-  return toGregorianDate({
-    year: targetYear,
-    monthIndex: targetMonth,
-    day,
-  });
+  return toGregorianDate(
+    {
+      year: targetYear,
+      monthIndex: targetMonth,
+      day,
+    },
+    date,
+  );
 }

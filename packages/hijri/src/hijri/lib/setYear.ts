@@ -6,9 +6,12 @@ export function setYear(date: Date, year: number): Date {
   const daysInTargetMonth = getDaysInMonth(year, hijri.monthIndex);
   const day = Math.min(hijri.day, daysInTargetMonth);
 
-  return toGregorianDate({
-    year,
-    monthIndex: hijri.monthIndex,
-    day,
-  });
+  return toGregorianDate(
+    {
+      year,
+      monthIndex: hijri.monthIndex,
+      day,
+    },
+    date,
+  );
 }

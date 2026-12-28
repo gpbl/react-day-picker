@@ -8,5 +8,5 @@ import { toEthiopicDate, toGregorianDate } from "../utils/index.js";
  */
 export function startOfYear(date: Date): Date {
   const { year } = toEthiopicDate(date);
-  return toGregorianDate({ year, month: 1, day: 1 });
+  return toGregorianDate({ year, month: 1, day: 1 }, date);
 }

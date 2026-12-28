@@ -1,4 +1,5 @@
 import { getDaysInMonth } from "date-fns/getDaysInMonth";
+import { transpose } from "date-fns/transpose";
 
 import type { EthiopicDate } from "./EthiopicDate.js";
 import { isEthiopicDateValid } from "./isEthiopicDateValid.js";
@@ -62,10 +63,14 @@ function gregorianDateFromDayNo(dayNum: number): Date {
  * @param ethiopicDate - An EthiopicDate object.
  * @returns A JavaScript Date object representing the Gregorian date.
  */
-export function toGregorianDate(ethiopicDate: EthiopicDate): Date {
+export function toGregorianDate(
+  ethiopicDate: EthiopicDate,
+  reference?: Date,
+): Date {
   if (!isEthiopicDateValid(ethiopicDate)) {
     throw new Error("Invalid Ethiopic date");
   }
 
-  return gregorianDateFromDayNo(getDayNoEthiopian(ethiopicDate) + 2431);
+  const date = gregorianDateFromDayNo(getDayNoEthiopian(ethiopicDate) + 2431);
+  return reference ? transpose(date, reference) : date;
 }

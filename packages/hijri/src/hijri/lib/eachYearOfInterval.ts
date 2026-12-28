@@ -15,7 +15,7 @@ export function eachYearOfInterval(interval: Interval): Date[] {
 
   const years: Date[] = [];
   for (let year = startYear; year <= endYear; year += 1) {
-    years.push(toGregorianDate({ year, monthIndex: 0, day: 1 }));
+    years.push(toGregorianDate({ year, monthIndex: 0, day: 1 }, start));
   }
   return years;
 }

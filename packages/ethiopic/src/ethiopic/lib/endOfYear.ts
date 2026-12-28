@@ -13,5 +13,5 @@ import {
 export function endOfYear(date: Date): Date {
   const { year } = toEthiopicDate(date);
   const day = isEthiopicLeapYear(year) ? 6 : 5;
-  return toGregorianDate({ year, month: 13, day });
+  return toGregorianDate({ year, month: 13, day }, date);
 }

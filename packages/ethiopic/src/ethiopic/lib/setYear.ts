@@ -15,5 +15,5 @@ export function setYear(date: Date, year: number): Date {
   const maxDays = daysInMonth(month, year);
   const newDay = Math.min(day, maxDays);
 
-  return toGregorianDate({ year, month, day: newDay });
+  return toGregorianDate({ year, month, day: newDay }, date);
 }

@@ -1,3 +1,4 @@
+import { transpose } from "date-fns/transpose";
 import {
   daysInHebrewMonth,
   monthsInHebrewYear,
@@ -78,6 +79,7 @@ export function toHebrewDate(date: Date): HebrewDate {
 }
 
 /** Converts a Hebrew date back to the Gregorian calendar. */
-export function toGregorianDate(hebrew: HebrewDate): Date {
-  return absoluteToDate(absoluteFromHebrew(hebrew));
+export function toGregorianDate(hebrew: HebrewDate, reference?: Date): Date {
+  const date = absoluteToDate(absoluteFromHebrew(hebrew));
+  return reference ? transpose(date, reference) : date;
 }
