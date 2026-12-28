@@ -17,6 +17,6 @@ beforeEach(() => render(<Weeknumber />).container);
 
 describe("when displaying November 2021", () => {
   test("should display the 45th week number", () => {
-    expect(getWeek(45)).toBeInTheDocument();
+    expect(getWeek(45)).toHaveTextContent("45");
   });
 });
