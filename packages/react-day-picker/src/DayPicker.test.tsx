@@ -18,6 +18,7 @@ import { DayPicker } from "./DayPicker";
 import { labelMonthDropdown, labelYearDropdown } from "./labels/index.js";
 import { ja } from "./locale/ja.js";
 import { UI } from "./UI";
+import { useDayPicker } from "./useDayPicker";
 
 const testId = "test";
 const dayPicker = () => screen.getByTestId(testId);
@@ -746,6 +747,43 @@ describe("when mounted", () => {
       ),
     ).toBe(1);
   });
+});
+
+test.each([
+  false,
+  true,
+])("goToMonth uses the calendar time zone for a native Date (noonSafe: %s)", async (noonSafe) => {
+  const onMonthChange = jest.fn();
+
+  function JumpToMonth() {
+    const { goToMonth } = useDayPicker();
+    return (
+      <button
+        type="button"
+        onClick={() => goToMonth(new Date("2024-01-01T00:30:00Z"))}
+      >
+        Jump
+      </button>
+    );
+  }
+
+  render(
+    <DayPicker
+      defaultMonth={new Date("2023-11-15T12:00:00Z")}
+      timeZone="America/New_York"
+      noonSafe={noonSafe}
+      onMonthChange={onMonthChange}
+      components={{ Nav: JumpToMonth }}
+    />,
+  );
+  await user.click(screen.getByRole("button", { name: "Jump" }));
+
+  expect(grid("December 2023")).toBeInTheDocument();
+  const month = onMonthChange.mock.calls[0][0];
+  expect(month.timeZone).toBe("America/New_York");
+  expect(month.getTime()).toBe(
+    Date.parse(noonSafe ? "2023-12-01T17:00:00Z" : "2023-12-01T05:00:00Z"),
+  );
 });
 
 describe("when the timeZone changes after mount", () => {

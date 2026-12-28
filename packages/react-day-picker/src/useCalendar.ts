@@ -17,6 +17,7 @@ import { getPreviousMonth } from "./helpers/getPreviousMonth.js";
 import { getWeeks } from "./helpers/getWeeks.js";
 import { useControlledValue } from "./helpers/useControlledValue.js";
 import type { DayPickerProps } from "./types/props.js";
+import { toTimeZone } from "./utils/toTimeZone.js";
 
 /**
  * Returns the calendar object used by DayPicker custom components.
@@ -182,7 +183,8 @@ export function useCalendar(
     if (disableNavigation) {
       return;
     }
-    let newMonth = startOfMonth(date);
+    const target = props.timeZone ? toTimeZone(date, props.timeZone) : date;
+    let newMonth = startOfMonth(target);
     // if month is before start, use the first month instead
     if (navStart && newMonth < startOfMonth(navStart)) {
       newMonth = startOfMonth(navStart);
