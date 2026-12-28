@@ -17,7 +17,7 @@ import {
   nextButton,
   previousButton,
 } from "@/test/elements";
-import { render } from "@/test/render";
+import { fireEvent, render } from "@/test/render";
 import { setTestTime } from "@/test/setTestTime";
 import { user } from "@/test/user";
 import { Keyboard } from "./Keyboard";
@@ -59,6 +59,19 @@ describe.each(["ltr", "rtl"])("when text direction is %s", (dir: string) => {
     beforeEach(() => act(() => dateButton(day).focus()));
     test("the day button should be focused", () => {
       expect(activeElement()).toBe(dateButton(day));
+    });
+    test.each([
+      ["Alt", { altKey: true }],
+      ["Ctrl", { ctrlKey: true }],
+      ["Meta", { metaKey: true }],
+    ])("should leave %s + Arrow Left to the browser", (_, modifier) => {
+      // `fireEvent` returns false when the default action was prevented.
+      const isDefaultAllowed = fireEvent.keyDown(dateButton(day), {
+        key: "ArrowLeft",
+        ...modifier,
+      });
+      expect(isDefaultAllowed).toBe(true);
+      expect(dateButton(day)).toHaveFocus();
     });
     describe("when the Arrow Left is pressed", () => {
       beforeEach(() => user.type(activeElement(), "{arrowleft}"));
