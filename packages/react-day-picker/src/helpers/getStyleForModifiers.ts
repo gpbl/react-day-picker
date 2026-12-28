@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Modifiers, ModifiersStyles, Styles } from "../types/index.js";
-import { UI } from "../UI.js";
+import { DayFlag, SelectionState, UI } from "../UI.js";
 
 /**
  * Returns the computed style for a day based on its modifiers.
@@ -22,8 +22,13 @@ export function getStyleForModifiers(
   Object.entries(dayModifiers)
     .filter(([, active]) => active === true)
     .forEach(([modifier]) => {
+      const dayStyle =
+        modifier in DayFlag || modifier in SelectionState
+          ? styles?.[modifier as DayFlag | SelectionState]
+          : undefined;
       style = {
         ...style,
+        ...dayStyle,
         ...modifiersStyles?.[modifier],
       };
     });
