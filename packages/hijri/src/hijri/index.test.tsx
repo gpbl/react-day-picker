@@ -11,6 +11,16 @@ const gregorianMaxDate = new Date(2077, 10, 16);
 
 setTestTime(today);
 describe("Hijri DayPicker", () => {
+  test("writes the day data attributes with Latin digits", () => {
+    const { container } = render(
+      <DayPicker month={new Date(2025, 5, 15)} showOutsideDays />,
+    );
+
+    const day = container.querySelector('[data-day="1446-11-29"]');
+    expect(day).toHaveTextContent("٢٩");
+    expect(day).toHaveAttribute("data-month", "1446-11");
+  });
+
   test("applies dateLib overrides after Hijri defaults", () => {
     render(
       <DayPicker
