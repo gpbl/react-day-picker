@@ -73,9 +73,21 @@ export function getNextFocus(
       dateMatchModifiers(focusableDate, props.disabled, dateLib),
   );
 
-  const isHidden = Boolean(
-    props.hidden && dateMatchModifiers(focusableDate, props.hidden, dateLib),
-  );
+  // With `showOutsideDays={false}`, the last days of a broadcast week that
+  // belong to the next month are hidden in every grid.
+  const isOutsideBroadcastGrid =
+    props.broadcastCalendar &&
+    props.showOutsideDays === false &&
+    (moveBy === "day" || moveBy === "week") &&
+    dateLib.isAfter(
+      focusableDate,
+      dateLib.endOfBroadcastWeek(dateLib.startOfMonth(focusableDate)),
+    );
+
+  const isHidden =
+    Boolean(
+      props.hidden && dateMatchModifiers(focusableDate, props.hidden, dateLib),
+    ) || Boolean(isOutsideBroadcastGrid);
 
   // The first Monday of a broadcast month can fall in the previous month.
   const targetMonth =

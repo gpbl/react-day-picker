@@ -533,6 +533,33 @@ describe("arrow navigation in the broadcast calendar", () => {
   });
 });
 
+describe("arrow navigation in the broadcast calendar without outside days", () => {
+  // The broadcast January ends on Sunday the 28th and February ends on Sunday
+  // the 25th, so January 29-31 and February 26-29 are not rendered anywhere.
+  test.each([
+    ["ArrowLeft", "February 1", new Date(2024, 1, 1), new Date(2024, 0, 28)],
+    ["ArrowRight", "January 28", new Date(2024, 0, 28), new Date(2024, 1, 1)],
+    ["ArrowRight", "February 25", new Date(2024, 1, 25), new Date(2024, 2, 1)],
+    ["ArrowUp", "February 5", new Date(2024, 1, 5), new Date(2024, 0, 22)],
+    ["ArrowDown", "January 22", new Date(2024, 0, 22), new Date(2024, 1, 5)],
+  ] as const)("%s from %s skips the days that are not rendered", async (key, _label, from, to) => {
+    render(
+      <DayPicker
+        mode="single"
+        broadcastCalendar
+        showOutsideDays={false}
+        today={new Date(2024, 1, 10)}
+        defaultMonth={startOfMonth(from)}
+      />,
+    );
+
+    act(() => dateButton(from).focus());
+    await user.keyboard(`{${key}}`);
+
+    expect(activeElement()).toBe(dateButton(to));
+  });
+});
+
 describe("when navigation is disabled", () => {
   beforeEach(() => {
     jest.useFakeTimers();
