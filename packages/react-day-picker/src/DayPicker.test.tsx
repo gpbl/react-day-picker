@@ -1,9 +1,11 @@
+import { TZDate } from "@date-fns/tz";
 import { startOfDay, startOfMonth } from "date-fns";
 import React from "react";
 import {
   activeElement,
   dateButton,
   grid,
+  gridcell,
   nav,
   nextButton,
   previousButton,
@@ -772,6 +774,43 @@ describe("when the timeZone changes after mount", () => {
     test("displays the month in the new time zone", () => {
       expect(grid("January 2024")).toBeInTheDocument();
     });
+  });
+});
+
+describe("when the timeZone prop is set with disabled days and modifiers", () => {
+  const timeZone = "America/New_York";
+  const newYorkDate = (day: number, hours = 0, minutes = 0) =>
+    new TZDate(2025, 2, day, hours, minutes, timeZone);
+
+  // Daylight saving time starts in New York on March 9, 2025. The range starts
+  // and the booked day falls late in the evening, already the next day in UTC.
+  test.each([
+    false,
+    true,
+  ])("marks the days in the time zone around daylight saving time, with noonSafe %s", (noonSafe) => {
+    render(
+      <DayPicker
+        mode="single"
+        month={newYorkDate(1)}
+        timeZone={timeZone}
+        noonSafe={noonSafe}
+        disabled={[
+          newYorkDate(9),
+          { from: newYorkDate(15, 23, 30), to: newYorkDate(17) },
+        ]}
+        modifiers={{ booked: newYorkDate(10, 21, 0) }}
+        modifiersClassNames={{ booked: "booked" }}
+      />,
+    );
+
+    expect(dateButton(newYorkDate(8))).toBeEnabled();
+    expect(dateButton(newYorkDate(9))).toBeDisabled();
+    expect(dateButton(newYorkDate(14))).toBeEnabled();
+    expect(dateButton(newYorkDate(15))).toBeDisabled();
+    expect(dateButton(newYorkDate(17))).toBeDisabled();
+    expect(dateButton(newYorkDate(18))).toBeEnabled();
+    expect(gridcell(newYorkDate(10), true)).toHaveClass("booked");
+    expect(gridcell(newYorkDate(11), true)).not.toHaveClass("booked");
   });
 });
 
