@@ -24,6 +24,7 @@ export function getNavMonths(
     endOfMonth,
     addYears,
     endOfYear,
+    max,
     today,
   } = dateLib;
 
@@ -38,7 +39,9 @@ export function getNavMonths(
   if (endMonth) {
     endMonth = endOfMonth(endMonth);
   } else if (!endMonth && hasYearDropdown) {
-    endMonth = endOfYear(props.today ?? today());
+    // A `startMonth` in a later year must not leave the end before the start.
+    const now = props.today ?? today();
+    endMonth = endOfYear(startMonth ? max([now, startMonth]) : now);
   }
   return [
     startMonth ? startOfDay(startMonth) : startMonth,

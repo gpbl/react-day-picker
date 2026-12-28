@@ -68,6 +68,25 @@ describe.each([
       const [navStartMonth] = getNavMonths(startProps, defaultDateLib);
       expect(navStartMonth).toEqual(startOfMonth(customStartMonth));
     });
+
+    test('"endMonth" should be the end of this year', () => {
+      const [, navEndMonth] = getNavMonths(startProps, defaultDateLib);
+      expect(navEndMonth).toEqual(startOfDay(endOfYear(today)));
+    });
+  });
+
+  describe('when "startMonth" is in a later year', () => {
+    const laterStartMonth = new Date(2027, 4, 3);
+    const laterProps: DayPickerProps = {
+      captionLayout,
+      startMonth: laterStartMonth,
+      today,
+    };
+
+    test('"endMonth" should be the end of the "startMonth" year', () => {
+      const [, navEndMonth] = getNavMonths(laterProps, defaultDateLib);
+      expect(navEndMonth).toEqual(startOfDay(endOfYear(laterStartMonth)));
+    });
   });
 
   describe('when "endMonth" is set', () => {
