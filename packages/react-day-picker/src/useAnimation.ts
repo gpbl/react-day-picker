@@ -30,6 +30,19 @@ const queryNavEl = (element: HTMLElement) =>
 const queryWeekdaysEl = (element: HTMLElement) =>
   asHtmlElement(element.querySelector("[data-animated-weekdays]"));
 
+/** Whether `animationend` is expected from the element or its descendants. */
+const willAnimationEnd = (element: HTMLElement | null) =>
+  element !== null &&
+  // Assume an animation where `getAnimations` is not implemented, as in jsdom.
+  (element.getAnimations?.({ subtree: true }).some(
+    (animation) =>
+      // Transitions don't dispatch `animationend`.
+      "animationName" in animation &&
+      animation.playState === "running" &&
+      animation.effect?.getComputedTiming().endTime !== Infinity,
+  ) ??
+    true);
+
 /**
  * Handles animations for transitioning between months in the DayPicker
  * component.
@@ -166,6 +179,18 @@ export function useAnimation(
         navEl.style.zIndex = "1";
       }
 
+      const cleanUpRoot = () => {
+        animatingRef.current = false;
+
+        if (rootElRef.current) {
+          rootElRef.current.style.isolation = "";
+        }
+        if (navEl) {
+          navEl.style.zIndex = "";
+        }
+      };
+      let isWaiting = false;
+
       currentMonthEls.forEach((currentMonthEl, index) => {
         const previousMonthEl = previousMonthEls[index];
 
@@ -188,15 +213,6 @@ export function useAnimation(
         // animate new displayed month end
 
         const cleanUp = () => {
-          animatingRef.current = false;
-
-          if (rootElRef.current) {
-            rootElRef.current.style.isolation = "";
-          }
-          if (navEl) {
-            navEl.style.zIndex = "";
-          }
-
           if (captionEl) {
             captionEl.classList.remove(captionAnimationClass);
           }
@@ -230,7 +246,6 @@ export function useAnimation(
               ? classNames[Animation.caption_before_exit]
               : classNames[Animation.caption_after_exit],
           );
-          previousCaptionEl.addEventListener("animationend", cleanUp);
         }
 
         const previousWeeksEl = queryWeeksEl(previousMonthEl);
@@ -243,7 +258,24 @@ export function useAnimation(
         }
 
         currentMonthEl.insertBefore(previousMonthEl, currentMonthEl.firstChild);
+
+        const animatedEl = [previousCaptionEl, previousWeeksEl].find(
+          willAnimationEnd,
+        );
+        if (animatedEl) {
+          isWaiting = true;
+          animatedEl.addEventListener("animationend", () => {
+            cleanUpRoot();
+            cleanUp();
+          });
+        } else {
+          cleanUp();
+        }
       });
+
+      if (!isWaiting) {
+        cleanUpRoot();
+      }
     }
   });
 }
