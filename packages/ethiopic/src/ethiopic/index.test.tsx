@@ -10,6 +10,16 @@ const today = new Date(2024, 11, 22);
 
 setTestTime(today);
 describe("Ethiopic DayPicker", () => {
+  test("writes the day data attributes with Latin digits", () => {
+    const { container } = render(
+      <DayPicker month={new Date(2025, 5, 15)} showOutsideDays />,
+    );
+
+    const day = container.querySelector('[data-day="2017-09-30"]');
+    expect(day).toHaveTextContent("፴");
+    expect(day).toHaveAttribute("data-month", "2017-09");
+  });
+
   test("applies dateLib overrides after Ethiopic defaults", () => {
     render(
       <DayPicker

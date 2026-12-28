@@ -4,6 +4,16 @@ import { render } from "@/test/render";
 import { DayPicker, enUS, getDateLib } from "./index";
 
 describe("Buddhist DayPicker", () => {
+  test("writes the day data attributes with Latin digits", () => {
+    const { container } = render(
+      <DayPicker month={new Date(2025, 5, 15)} showOutsideDays />,
+    );
+
+    const day = container.querySelector('[data-day="2568-07-01"]');
+    expect(day).toHaveTextContent("๑");
+    expect(day).toHaveAttribute("data-month", "2568-07");
+  });
+
   test("renders Thai month caption and Buddhist Era year by default", () => {
     const { container } = render(<DayPicker month={new Date(2024, 11, 1)} />);
 

@@ -4,6 +4,16 @@ import { render, screen, within } from "@/test/render";
 import { DayPicker, enUS, faIR, getDateLib } from "./index";
 
 describe("Persian DayPicker", () => {
+  test("writes the day data attributes with Latin digits", () => {
+    const { container } = render(
+      <DayPicker month={new Date(2024, 11, 1)} showOutsideDays />,
+    );
+
+    const day = container.querySelector('[data-day="1403-08-30"]');
+    expect(day).toHaveTextContent("۳۰");
+    expect(day).toHaveAttribute("data-month", "1403-08");
+  });
+
   test("renders Persian month caption and RTL direction by default", () => {
     const { container } = render(<DayPicker month={new Date(2024, 11, 1)} />);
 

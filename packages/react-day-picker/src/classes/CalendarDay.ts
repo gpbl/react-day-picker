@@ -1,3 +1,4 @@
+import { getLatinDateLib } from "../helpers/getLatinDateLib.js";
 import { type DateLib, defaultDateLib } from "./DateLib.js";
 
 /**
@@ -19,9 +20,11 @@ export class CalendarDay {
       displayMonth && !dateLib.isSameMonth(date, displayMonth),
     );
     this.dateLib = dateLib;
-    this.isoDate = dateLib.format(date, "yyyy-MM-dd");
-    this.displayMonthId = dateLib.format(displayMonth, "yyyy-MM");
-    this.dateMonthId = dateLib.format(date, "yyyy-MM");
+
+    const latinDateLib = getLatinDateLib(dateLib);
+    this.isoDate = latinDateLib.format(date, "yyyy-MM-dd");
+    this.displayMonthId = latinDateLib.format(displayMonth, "yyyy-MM");
+    this.dateMonthId = latinDateLib.format(date, "yyyy-MM");
   }
 
   /**
