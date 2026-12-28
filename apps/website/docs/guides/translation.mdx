@@ -40,6 +40,22 @@ export function CustomLabels() {
 }
 ```
 
+The month and year dropdown labels receive the active date formatting options. For example, a booking form can use the calendar’s locale to name the departure month selector.
+
+```tsx
+import { DayPicker } from "@daypicker/react";
+import { fr } from "@daypicker/react/locale/fr";
+
+<DayPicker
+  captionLayout="dropdown-months"
+  locale={fr}
+  labels={{
+    labelMonthDropdown: (options) =>
+      options?.locale?.code === "fr" ? "Mois de départ" : "Departure month",
+  }}
+/>;
+```
+
 ### Translatable labels
 
 | Function                                                             | Description                                                                |

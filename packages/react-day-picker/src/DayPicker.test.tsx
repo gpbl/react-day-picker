@@ -817,6 +817,21 @@ test("extends the default locale", () => {
   expect(grid("bar 2024")).toBeInTheDocument();
 });
 
+test("passes the active locale to the month dropdown label", () => {
+  render(
+    <DayPicker
+      captionLayout="dropdown-months"
+      locale={ja}
+      labels={{
+        labelMonthDropdown: (options) =>
+          options?.locale?.code === "ja" ? "月" : "Month",
+      }}
+    />,
+  );
+
+  expect(screen.getByRole("combobox")).toHaveAccessibleName("月");
+});
+
 test("places the month dropdown before the year dropdown by default", () => {
   render(<DayPicker captionLayout="dropdown" />);
   const combos = screen.getAllByRole("combobox");

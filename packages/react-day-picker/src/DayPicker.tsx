@@ -486,7 +486,7 @@ export function DayPicker(initialProps: DayPickerProps) {
                             <components.MonthsDropdown
                               key="month"
                               className={classNames[UI.MonthsDropdown]}
-                              aria-label={labelMonthDropdown()}
+                              aria-label={labelMonthDropdown(dateLib.options)}
                               disabled={Boolean(props.disableNavigation)}
                               onChange={handleMonthChange(
                                 calendarMonth.date,
