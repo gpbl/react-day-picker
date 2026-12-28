@@ -1,5 +1,13 @@
 # react-day-picker
 
+## 10.0.4
+
+### Patch Changes
+
+- fix: render the calendar once on mount instead of twice when the initial month has not changed [#3035](https://github.com/gpbl/react-day-picker/pull/3035) by [@Tarekkharsa](https://github.com/Tarekkharsa)
+- fix: ignore closed date intervals with no days between `after` and `before` when checking if a range contains disabled days [#3027](https://github.com/gpbl/react-day-picker/pull/3027) by [@sushanta-neupane](https://github.com/sushanta-neupane)
+- fix: respect incomplete date range matchers when excluding disabled days from a selection [#3037](https://github.com/gpbl/react-day-picker/pull/3037) by [@peterolkhov](https://github.com/peterolkhov)
+
 ## 10.0.3
 
 ### Patch Changes
