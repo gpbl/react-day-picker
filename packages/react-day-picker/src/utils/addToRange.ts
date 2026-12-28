@@ -48,6 +48,18 @@ export function addToRange(
       // adding a date after the start of the range
       range = { from, to: date };
     }
+  } else if (!from && to) {
+    // adding date to a range with only the end set
+    if (isSameDay(to, date)) {
+      // adding a date equal to the end of the range
+      range = { from: date, to: min > 0 ? undefined : date };
+    } else if (isBefore(date, to)) {
+      // adding a date before the end of the range
+      range = { from: date, to };
+    } else {
+      // adding a date after the end of the range
+      range = { from: to, to: date };
+    }
   } else if (from && to) {
     // adding date to a complete range
     if (isSameDay(from, date) && isSameDay(to, date)) {
