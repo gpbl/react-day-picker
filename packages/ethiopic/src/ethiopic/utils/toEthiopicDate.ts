@@ -1,6 +1,7 @@
-import { differenceInCalendarDays } from "date-fns/differenceInCalendarDays";
-
 import type { EthiopicDate } from "./EthiopicDate.js";
+import { toUTCFields } from "./toUTCFields.js";
+
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 /**
  * Calculates the number of days between January 1, 0001 and the given date.
@@ -13,15 +14,13 @@ export function getDayNoGregorian(date: Date): number {
   if (!(date instanceof Date)) {
     return 0;
   }
-  // Create the start date as January 1, 0001 in the LOCAL timezone.
+  // Count in UTC, so the time zone of the date doesn't move the start date.
   const adStart = new Date(0);
-  adStart.setFullYear(1, 0, 1);
-  adStart.setHours(0, 0, 0, 0);
+  adStart.setUTCFullYear(1, 0, 1);
 
   // Calculate the number of days between the two dates, then add 1.
-  const dayNumber = differenceInCalendarDays(date, adStart) + 1;
-
-  return dayNumber;
+  const elapsed = toUTCFields(date).getTime() - adStart.getTime();
+  return Math.floor(elapsed / MS_PER_DAY) + 1;
 }
 
 function createEthiopicDate(dn: number): EthiopicDate {

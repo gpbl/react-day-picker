@@ -2,6 +2,7 @@ import type { FormatOptions as DateFnsFormatOptions } from "date-fns/format";
 import type { DateLibOptions } from "../../classes/DateLib.js";
 import { toHijriDate } from "../utils/conversion.js";
 import { clampGregorianDate, getGregorianDateParts } from "../utils/range.js";
+import { toUTCFields } from "../utils/toUTCFields.js";
 import {
   getFallbackMonthName,
   getFallbackWeekdayName,
@@ -26,40 +27,34 @@ const formatWithUmmAlQura = (
       ...options,
       calendar: UMM_AL_QURA_CALENDAR,
       numberingSystem: BASE_NUMBERING_SYSTEM,
+      timeZone: "UTC",
     });
     if (formatter.resolvedOptions().calendar !== UMM_AL_QURA_CALENDAR) {
       return undefined;
     }
+    const utcDate = toUTCFields(date);
     if (
       (!options.month && !options.dateStyle) ||
       clampGregorianDate(date) !== date
     ) {
-      return formatter.format(date);
+      return formatter.format(utcDate);
     }
 
     // ICU and the converter can place a month boundary on different days.
     // A single-digit day inside the grid's month gives its localized name
     // and shows whether this locale pads the day number.
     const { day } = toHijriDate(date);
-    const monthSample = new Date(
-      date.getFullYear(),
-      date.getMonth(),
-      date.getDate() - day + 5,
-    );
+    const monthSample = new Date(utcDate);
+    monthSample.setUTCDate(utcDate.getUTCDate() - day + 5);
     if (options.month) return formatter.format(monthSample);
 
     return formatter
       .formatToParts(monthSample)
       .map(({ type, value }) => {
         if (type === "weekday") {
-          const actual = new Date(
-            date.getFullYear(),
-            date.getMonth(),
-            date.getDate(),
-          );
           return (
             formatter
-              .formatToParts(actual)
+              .formatToParts(utcDate)
               .find((part) => part.type === "weekday")?.value ?? value
           );
         }
@@ -150,7 +145,8 @@ const buildTimeFormat = (
       minute: "numeric",
       hour12,
       numberingSystem: BASE_NUMBERING_SYSTEM,
-    }).format(date);
+      timeZone: "UTC",
+    }).format(toUTCFields(date));
   } catch {
     const minutes = formatPaddedNumber(date.getMinutes());
     if (hour12) {

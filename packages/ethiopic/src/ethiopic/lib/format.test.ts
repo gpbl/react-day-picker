@@ -1,3 +1,4 @@
+import { TZDate } from "@date-fns/tz";
 import { enUS } from "../../locale/en-US.js";
 import { toGregorianDate } from "../utils";
 import { type FormatOptions, format } from "./format";
@@ -78,5 +79,15 @@ describe("format", () => {
         numerals: "geez",
       } as Parameters<typeof format>[2]),
     ).toBe("Megabit ፳፻፲፮");
+  });
+
+  test("formats dates in their own time zone", () => {
+    const date = new TZDate(2024, 2, 15, 0, 30, "Pacific/Kiritimati");
+
+    expect(format(date, "cccc", { locale: enUS })).toBe("Friday");
+    expect(format(date, "PPPP", { locale: enUS })).toBe(
+      "Friday, Megabit 6, 2016",
+    );
+    expect(format(date, "hh:mm a", { locale: enUS })).toBe("12:30 AM");
   });
 });

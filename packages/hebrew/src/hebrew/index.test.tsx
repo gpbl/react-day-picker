@@ -33,4 +33,12 @@ describe("Hebrew DayPicker", () => {
     });
     expect(thursdayCells.length).toBeGreaterThan(0);
   });
+
+  test("labels weekdays in the calendar's time zone", () => {
+    render(<DayPicker locale={enUS} dir="ltr" timeZone="Pacific/Kiritimati" />);
+
+    const headers = grid().querySelectorAll("thead th");
+    expect(headers[0]).toHaveAttribute("aria-label", "Sunday");
+    expect(headers[6]).toHaveAttribute("aria-label", "Saturday");
+  });
 });

@@ -2,6 +2,7 @@ import type { FormatOptions as DateFnsFormatOptions } from "date-fns/format";
 
 import type { DateLibOptions } from "../../classes/DateLib.js";
 import { toEthiopicDate } from "../utils/index.js";
+import { toUTCFields } from "../utils/toUTCFields.js";
 
 import { formatNumber } from "./formatNumber.js";
 
@@ -17,8 +18,9 @@ function getEtDayName(
     const dtf = new Intl.DateTimeFormat(localeCode, {
       // Ethiopic calendar expects single-letter for "cccccc" -> use narrow
       weekday: short ? ("narrow" as const) : ("long" as const),
+      timeZone: "UTC",
     });
-    return dtf.format(day);
+    return dtf.format(toUTCFields(day));
   } catch {
     const dayOfWeek = day.getDay();
     return short ? shortDays[dayOfWeek] : longDays[dayOfWeek];
@@ -122,7 +124,8 @@ export function format(
       hour: "numeric",
       minute: "numeric",
       hour12: formatStr.includes("a"),
-    }).format(date);
+      timeZone: "UTC",
+    }).format(toUTCFields(date));
   }
 
   const formatted = formatEthiopianDate(
