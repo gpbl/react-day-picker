@@ -16,6 +16,7 @@ import type { MonthProps } from "./components/Month";
 import type { MonthsProps } from "./components/Months";
 import { DayPicker } from "./DayPicker";
 import { labelMonthDropdown, labelYearDropdown } from "./labels/index.js";
+import { enGB } from "./locale/en-GB.js";
 import { ja } from "./locale/ja.js";
 import { UI } from "./UI";
 
@@ -531,6 +532,23 @@ describe("arrow navigation in the broadcast calendar", () => {
     expect(onMonthChange).toHaveBeenCalledWith(june);
     expect(activeElement()).toBe(dateButton(may30));
   });
+});
+
+test("the broadcast calendar numbers the week of January 1 as week 1 in any locale", () => {
+  render(
+    <DayPicker
+      broadcastCalendar
+      showWeekNumber
+      month={new Date(2027, 0, 1)}
+      locale={enGB}
+    />,
+  );
+
+  const weekNumbers = screen
+    .getAllByRole("rowheader")
+    .map((header) => header.textContent);
+  expect(weekNumbers).toEqual(["01", "02", "03", "04", "05"]);
+  expect(screen.getByRole("rowheader", { name: "Week 1" })).toBeInTheDocument();
 });
 
 describe("when navigation is disabled", () => {

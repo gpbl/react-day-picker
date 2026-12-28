@@ -102,6 +102,9 @@ export function DayPicker(initialProps: DayPickerProps) {
     useMemo(() => {
       const locale = { ...defaultLocale, ...props.locale };
       const weekStartsOn = props.broadcastCalendar ? 1 : props.weekStartsOn;
+      const firstWeekContainsDate = props.broadcastCalendar
+        ? 1
+        : props.firstWeekContainsDate;
 
       const noonOverrides =
         props.noonSafe && props.timeZone
@@ -119,7 +122,7 @@ export function DayPicker(initialProps: DayPickerProps) {
         {
           locale,
           weekStartsOn,
-          firstWeekContainsDate: props.firstWeekContainsDate,
+          firstWeekContainsDate,
           useAdditionalWeekYearTokens: props.useAdditionalWeekYearTokens,
           useAdditionalDayOfYearTokens: props.useAdditionalDayOfYearTokens,
           timeZone: props.timeZone,
