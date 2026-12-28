@@ -23,7 +23,11 @@ export const ko: DayPickerLocale = {
     labelMonthDropdown: "월 선택",
     labelNext: "다음 달로 이동",
     labelPrevious: "이전 달로 이동",
-    labelWeekNumber: (weekNumber: number) => `주 ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `주 ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "연도 선택",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

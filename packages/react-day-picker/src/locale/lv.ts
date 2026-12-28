@@ -23,7 +23,11 @@ export const lv: DayPickerLocale = {
     labelMonthDropdown: "Izvēlieties mēnesi",
     labelNext: "Uz nākamo mēnesi",
     labelPrevious: "Uz iepriekšējo mēnesi",
-    labelWeekNumber: (weekNumber: number) => `Nedēļa ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Nedēļa ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Izvēlieties gadu",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

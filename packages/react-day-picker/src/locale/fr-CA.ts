@@ -23,7 +23,11 @@ export const frCA: DayPickerLocale = {
     labelMonthDropdown: "Choisir le mois",
     labelNext: "Aller au mois suivant",
     labelPrevious: "Aller au mois précédent",
-    labelWeekNumber: (weekNumber: number) => `Semaine ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Semaine ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Choisir l'année",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

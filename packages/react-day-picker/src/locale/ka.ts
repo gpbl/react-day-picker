@@ -23,7 +23,11 @@ export const ka: DayPickerLocale = {
     labelMonthDropdown: "აირჩიეთ თვე",
     labelNext: "გადასვლა შემდეგ თვეზე",
     labelPrevious: "გადასვლა წინა თვეზე",
-    labelWeekNumber: (weekNumber: number) => `კვირა ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `კვირა ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "აირჩიეთ წელი",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

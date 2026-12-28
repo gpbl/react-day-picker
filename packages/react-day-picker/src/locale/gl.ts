@@ -23,7 +23,11 @@ export const gl: DayPickerLocale = {
     labelMonthDropdown: "Escoller o mes",
     labelNext: "Ir ao mes seguinte",
     labelPrevious: "Ir ao mes anterior",
-    labelWeekNumber: (weekNumber: number) => `Semana ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Semana ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Escoller o ano",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

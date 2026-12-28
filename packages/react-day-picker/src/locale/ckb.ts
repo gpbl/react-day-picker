@@ -26,7 +26,11 @@ export const ckb: DayPickerLocale = {
     labelMonthDropdown: "مانگ هەڵبژێرە",
     labelNext: "بڕۆ بۆ مانگی داهاتوو",
     labelPrevious: "بڕۆ بۆ مانگی پێشوو",
-    labelWeekNumber: (weekNumber: number) => `هەفتە ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `هەفتە ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "ساڵ هەڵبژێرە",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

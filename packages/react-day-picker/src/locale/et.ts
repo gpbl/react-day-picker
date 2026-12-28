@@ -23,7 +23,11 @@ export const et: DayPickerLocale = {
     labelMonthDropdown: "Vali kuu",
     labelNext: "Mine järgmisele kuule",
     labelPrevious: "Mine eelmisele kuule",
-    labelWeekNumber: (weekNumber: number) => `Nädal ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Nädal ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Vali aasta",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

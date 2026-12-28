@@ -23,7 +23,11 @@ export const hu: DayPickerLocale = {
     labelMonthDropdown: "Válassza ki a hónapot",
     labelNext: "Ugrás a következő hónapra",
     labelPrevious: "Ugrás az előző hónapra",
-    labelWeekNumber: (weekNumber: number) => `Hét ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Hét ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Válassza ki az évet",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

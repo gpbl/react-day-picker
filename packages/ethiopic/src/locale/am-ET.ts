@@ -125,7 +125,11 @@ export const amET: DayPickerLocale = {
     labelMonthDropdown: "ወርን ይምረጡ",
     labelNext: "ወደ ቀጣይ ወር ይሂዱ",
     labelPrevious: "ወደ ቀዳሚ ወር ይሂዱ",
-    labelWeekNumber: (weekNumber: number) => `ሳምንት ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `ሳምንት ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "ዓመቱን ይምረጡ",
     labelGrid: (date: Date, opts?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(opts)).formatMonthYear(date),

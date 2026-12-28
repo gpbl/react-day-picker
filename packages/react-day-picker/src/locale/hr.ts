@@ -23,7 +23,11 @@ export const hr: DayPickerLocale = {
     labelMonthDropdown: "Odaberite mjesec",
     labelNext: "Prijeđi na sljedeći mjesec",
     labelPrevious: "Prijeđi na prethodni mjesec",
-    labelWeekNumber: (weekNumber: number) => `Tjedan ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Tjedan ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Odaberite godinu",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

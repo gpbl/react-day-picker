@@ -26,7 +26,11 @@ export const beTarask: DayPickerLocale = {
     labelMonthDropdown: "Выберыце месяц",
     labelNext: "Перайсьці да наступнага месяца",
     labelPrevious: "Перайсьці да папярэдняга месяца",
-    labelWeekNumber: (weekNumber: number) => `Тыдзень ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Тыдзень ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Выберыце год",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

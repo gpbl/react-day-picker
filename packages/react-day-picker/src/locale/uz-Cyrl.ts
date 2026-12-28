@@ -23,7 +23,11 @@ export const uzCyrl: DayPickerLocale = {
     labelMonthDropdown: "Ойни танланг",
     labelNext: "Кейинги ойга ўтинг",
     labelPrevious: "Олдинги ойга ўтинг",
-    labelWeekNumber: (weekNumber: number) => `Ҳафта ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Ҳафта ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Йилни танланг",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

@@ -23,7 +23,11 @@ export const gu: DayPickerLocale = {
     labelMonthDropdown: "મહિનો પસંદ કરો",
     labelNext: "આગલા મહિને જાઓ",
     labelPrevious: "પાછલા મહિને જાઓ",
-    labelWeekNumber: (weekNumber: number) => `અઠવાડિયું ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `અઠવાડિયું ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "વર્ષ પસંદ કરો",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

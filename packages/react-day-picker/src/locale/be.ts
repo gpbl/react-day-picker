@@ -23,7 +23,11 @@ export const be: DayPickerLocale = {
     labelMonthDropdown: "Абярыце месяц",
     labelNext: "Перайсці да наступнага месяца",
     labelPrevious: "Перайсці да папярэдняга месяца",
-    labelWeekNumber: (weekNumber: number) => `Тыдзень ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Тыдзень ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Абярыце год",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

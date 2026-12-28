@@ -23,7 +23,11 @@ export const ta: DayPickerLocale = {
     labelMonthDropdown: "மாதத்தை தேர்வு செய்யவும்",
     labelNext: "அடுத்த மாதத்துக்கு செல்லவும்",
     labelPrevious: "முந்தைய மாதத்துக்கு செல்லவும்",
-    labelWeekNumber: (weekNumber: number) => `வாரம் ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `வாரம் ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "ஆண்டை தேர்வு செய்யவும்",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

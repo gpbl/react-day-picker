@@ -23,7 +23,11 @@ export const nl: DayPickerLocale = {
     labelMonthDropdown: "Kies de maand",
     labelNext: "Ga naar volgende maand",
     labelPrevious: "Ga naar vorige maand",
-    labelWeekNumber: (weekNumber: number) => `Week ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Week ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Kies het jaar",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

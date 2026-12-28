@@ -33,7 +33,11 @@ export const enUS: DayPickerLocale = {
     labelMonthDropdown: "Choose the Month",
     labelNext: "Go to the Next Month",
     labelPrevious: "Go to the Previous Month",
-    labelWeekNumber: (weekNumber: number) => `Week ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Week ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Choose the Year",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) => {
       let formatDate: (d: Date, pattern: string) => string;

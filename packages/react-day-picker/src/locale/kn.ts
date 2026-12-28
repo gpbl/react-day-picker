@@ -23,7 +23,11 @@ export const kn: DayPickerLocale = {
     labelMonthDropdown: "ತಿಂಗಳ ಆಯ್ಕೆ",
     labelNext: "ಮುಂದಿನ ತಿಂಗಳಿಗೆ ಹೋಗಿ",
     labelPrevious: "ಹಿಂದಿನ ತಿಂಗಳಿಗೆ ಹೋಗಿ",
-    labelWeekNumber: (weekNumber: number) => `ವಾರ ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `ವಾರ ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "ವರ್ಷ ಆಯ್ಕೆಮಾಡಿ",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

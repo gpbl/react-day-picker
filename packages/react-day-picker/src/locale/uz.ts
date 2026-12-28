@@ -23,7 +23,11 @@ export const uz: DayPickerLocale = {
     labelMonthDropdown: "Oyni tanlang",
     labelNext: "Keyingi oyga o'ting",
     labelPrevious: "Oldingi oyga o'ting",
-    labelWeekNumber: (weekNumber: number) => `Hafta ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Hafta ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Yilni tanlang",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

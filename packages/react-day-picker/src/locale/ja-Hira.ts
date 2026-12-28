@@ -23,7 +23,11 @@ export const jaHira: DayPickerLocale = {
     labelMonthDropdown: "つきをえらぶ",
     labelNext: "つぎのつきへ",
     labelPrevious: "まえのつきへ",
-    labelWeekNumber: (weekNumber: number) => `しゅう ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `しゅう ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "としをえらぶ",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

@@ -23,7 +23,11 @@ export const hy: DayPickerLocale = {
     labelMonthDropdown: "Ընտրեք ամիսը",
     labelNext: "Անցնել հաջորդ ամսին",
     labelPrevious: "Անցնել նախորդ ամսին",
-    labelWeekNumber: (weekNumber: number) => `Շաբաթ ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Շաբաթ ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Ընտրեք տարին",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

@@ -23,7 +23,11 @@ export const oc: DayPickerLocale = {
     labelMonthDropdown: "Causissètz lo mes",
     labelNext: "Anar al mes que ven",
     labelPrevious: "Anar al mes precedent",
-    labelWeekNumber: (weekNumber: number) => `Setmana ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Setmana ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Causissètz l'annada",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

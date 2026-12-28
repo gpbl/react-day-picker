@@ -23,7 +23,11 @@ export const th: DayPickerLocale = {
     labelMonthDropdown: "เลือกเดือน",
     labelNext: "ไปเดือนถัดไป",
     labelPrevious: "ไปเดือนก่อนหน้า",
-    labelWeekNumber: (weekNumber: number) => `สัปดาห์ ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `สัปดาห์ ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "เลือกปี",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

@@ -23,7 +23,11 @@ export const ht: DayPickerLocale = {
     labelMonthDropdown: "Chwazi mwa a",
     labelNext: "Ale nan pwochen mwa",
     labelPrevious: "Ale nan mwa anvan",
-    labelWeekNumber: (weekNumber: number) => `Semèn ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Semèn ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Chwazi ane a",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

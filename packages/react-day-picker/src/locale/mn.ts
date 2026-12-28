@@ -23,7 +23,11 @@ export const mn: DayPickerLocale = {
     labelMonthDropdown: "Сараа сонгоно уу",
     labelNext: "Дараагийн сар руу очих",
     labelPrevious: "Өмнөх сар руу очих",
-    labelWeekNumber: (weekNumber: number) => `Долоо хоног ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Долоо хоног ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Жилээ сонгоно уу",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

@@ -23,7 +23,11 @@ export const ug: DayPickerLocale = {
     labelMonthDropdown: "ئاي تاللاڭ",
     labelNext: "كېيىنكى ئايغا يۆتكەڭ",
     labelPrevious: "ئالدىنقى ئايغا يۆتكەڭ",
-    labelWeekNumber: (weekNumber: number) => `ھەپتە ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `ھەپتە ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "يىل تاللاڭ",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

@@ -23,7 +23,11 @@ export const gd: DayPickerLocale = {
     labelMonthDropdown: "Tagh am mìos",
     labelNext: "Rach gu mìos an ath mhìos",
     labelPrevious: "Rach gu mìos roimhe",
-    labelWeekNumber: (weekNumber: number) => `Seachdain ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Seachdain ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Tagh am bliadhna",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

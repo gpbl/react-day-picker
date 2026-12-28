@@ -23,7 +23,11 @@ export const km: DayPickerLocale = {
     labelMonthDropdown: "ជ្រើសខែ",
     labelNext: "ទៅខែក្រោយ",
     labelPrevious: "ទៅខែមុន",
-    labelWeekNumber: (weekNumber: number) => `សប្ដាហ៍ ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `សប្ដាហ៍ ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "ជ្រើសឆ្នាំ",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

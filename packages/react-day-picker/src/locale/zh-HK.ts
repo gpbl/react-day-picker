@@ -26,7 +26,11 @@ export const zhHK: DayPickerLocale = {
     labelMonthDropdown: "選擇月份",
     labelNext: "前往下個月",
     labelPrevious: "前往上個月",
-    labelWeekNumber: (weekNumber: number) => `第 ${weekNumber} 週`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `第 ${dateLib?.formatNumber(weekNumber) ?? weekNumber} 週`,
     labelYearDropdown: "選擇年份",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

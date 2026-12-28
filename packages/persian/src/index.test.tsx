@@ -41,6 +41,29 @@ describe("Persian DayPicker", () => {
     }
   });
 
+  test("labels week numbers with the numerals shown in the cell", () => {
+    render(<DayPicker month={new Date(2024, 11, 22)} showWeekNumber />);
+
+    const weekNumber = within(grid()).getAllByRole("rowheader")[0];
+    expect(weekNumber).toHaveTextContent("۴۱");
+    expect(weekNumber).toHaveAccessibleName("هفته ۴۱");
+  });
+
+  test("labels week numbers with Latin digits when requested", () => {
+    render(
+      <DayPicker
+        locale={enUS}
+        month={new Date(2024, 11, 22)}
+        numerals="latn"
+        showWeekNumber
+      />,
+    );
+
+    const weekNumber = within(grid()).getAllByRole("rowheader")[0];
+    expect(weekNumber).toHaveTextContent("40");
+    expect(weekNumber).toHaveAccessibleName("Week 40");
+  });
+
   test("applies dateLib overrides after Persian defaults", () => {
     render(
       <DayPicker

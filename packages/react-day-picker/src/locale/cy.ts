@@ -23,7 +23,11 @@ export const cy: DayPickerLocale = {
     labelMonthDropdown: "Dewiswch y mis",
     labelNext: "Ewch i'r mis nesaf",
     labelPrevious: "Ewch i'r mis blaenorol",
-    labelWeekNumber: (weekNumber: number) => `Wythnos ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Wythnos ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Dewiswch y flwyddyn",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

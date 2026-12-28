@@ -23,7 +23,11 @@ export const fi: DayPickerLocale = {
     labelMonthDropdown: "Valitse kuukausi",
     labelNext: "Siirry seuraavaan kuukauteen",
     labelPrevious: "Siirry edelliseen kuukauteen",
-    labelWeekNumber: (weekNumber: number) => `Viikko ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Viikko ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Valitse vuosi",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),

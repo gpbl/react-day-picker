@@ -23,7 +23,11 @@ export const vi: DayPickerLocale = {
     labelMonthDropdown: "Chọn tháng",
     labelNext: "Đến tháng tiếp theo",
     labelPrevious: "Đến tháng trước",
-    labelWeekNumber: (weekNumber: number) => `Tuần ${weekNumber}`,
+    labelWeekNumber: (
+      weekNumber: number,
+      _options?: DateLibOptions,
+      dateLib?: DateLib,
+    ) => `Tuần ${dateLib?.formatNumber(weekNumber) ?? weekNumber}`,
     labelYearDropdown: "Chọn năm",
     labelGrid: (date: Date, options?: DateLibOptions, dateLib?: DateLib) =>
       (dateLib ?? new DateLib(options)).formatMonthYear(date),
