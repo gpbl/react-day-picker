@@ -788,7 +788,7 @@ exports[`when a day in the range is clicked when the day is clicked again when a
                   <button
                     aria-label="Monday, June 1st, 2020"
                     class="rdp-day_button"
-                    tabindex="0"
+                    tabindex="-1"
                     type="button"
                   >
                     1
@@ -1021,7 +1021,7 @@ exports[`when a day in the range is clicked when the day is clicked again when a
                   <button
                     aria-label="Wednesday, June 17th, 2020"
                     class="rdp-day_button"
-                    tabindex="-1"
+                    tabindex="0"
                     type="button"
                   >
                     17

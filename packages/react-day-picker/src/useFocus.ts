@@ -130,8 +130,17 @@ export function useFocus<T extends DayPickerProps>(
     setFocused(nextFocus);
   };
 
+  // Keep the actual focused day in the tab sequence, even if clicking it
+  // did not change the selection. Fall back if it is no longer rendered.
+  const displayedFocusedDay = focusedDay
+    ? calendar.days.find(
+        (day) => focusedDay.isEqualTo(day) && !getModifiers(day).hidden,
+      )
+    : undefined;
+  const tabTarget = displayedFocusedDay ?? focusTarget;
+
   const isFocusTarget = (day: CalendarDay) => {
-    return Boolean(focusTarget?.isEqualTo(day));
+    return Boolean(tabTarget?.isEqualTo(day));
   };
 
   const useFocus: UseFocus = {

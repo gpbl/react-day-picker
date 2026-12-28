@@ -412,6 +412,91 @@ describe("when the grid is focused", () => {
   });
 });
 
+describe("when clicking a day without changing the controlled selection", () => {
+  const today = new Date(2024, 1, 15);
+
+  test.each([
+    [14, false, "After"],
+    [16, true, "Before"],
+  ] as const)("leaves the grid when tabbing from day %s", async (day, shift, nextButtonLabel) => {
+    render(
+      <>
+        <button type="button">Before</button>
+        <DayPicker
+          mode="single"
+          today={today}
+          selected={today}
+          onSelect={jest.fn()}
+          hideNavigation
+        />
+        <button type="button">After</button>
+      </>,
+    );
+
+    const focused = dateButton(new Date(2024, 1, day));
+    await user.click(focused);
+    expect(focused).toHaveFocus();
+
+    await user.tab({ shift });
+    expect(screen.getByRole("button", { name: nextButtonLabel })).toHaveFocus();
+    await user.tab({ shift: !shift });
+    expect(focused).toHaveFocus();
+    expect(focused).toHaveAttribute("tabindex", "0");
+    expect(dateButton(today)).toHaveAttribute("tabindex", "-1");
+  });
+
+  test("can leave and reenter the grid when the focused day becomes disabled", async () => {
+    const day = new Date(2024, 1, 14);
+    function Calendar({ disabled }: { disabled?: Date }) {
+      return (
+        <>
+          <DayPicker
+            mode="single"
+            today={today}
+            selected={today}
+            onSelect={jest.fn()}
+            disabled={disabled}
+            hideNavigation
+          />
+          <button type="button">After</button>
+        </>
+      );
+    }
+
+    const { rerender } = render(<Calendar />);
+    await user.click(dateButton(day));
+    rerender(<Calendar disabled={day} />);
+
+    expect(dateButton(day)).toHaveFocus();
+    expect(dateButton(day)).toHaveAttribute("aria-disabled", "true");
+    await user.tab();
+    expect(screen.getByRole("button", { name: "After" })).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(dateButton(today)).toHaveFocus();
+  });
+
+  test("retains a tab stop when the focused day is hidden on rerender", async () => {
+    const day = new Date(2024, 1, 14);
+    function Calendar({ hidden }: { hidden?: Date }) {
+      return (
+        <DayPicker
+          mode="single"
+          today={today}
+          selected={today}
+          onSelect={jest.fn()}
+          hidden={hidden}
+        />
+      );
+    }
+
+    const { rerender } = render(<Calendar />);
+    await user.click(dateButton(day));
+    rerender(<Calendar hidden={day} />);
+
+    expect(dateButton(today)).toHaveAttribute("tabindex", "0");
+  });
+});
+
 describe("when a disabled day is focused", () => {
   test("keyboard and mouse interactions do not select it", async () => {
     const disabledDay = new Date(2024, 8, 5);
