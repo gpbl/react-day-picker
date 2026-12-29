@@ -438,9 +438,6 @@ importers:
       '@daypicker/react':
         specifier: link:../react
         version: link:../react
-      '@tabby_ai/hijri-converter':
-        specifier: 1.0.5
-        version: 1.0.5
       '@types/react':
         specifier: '>=16.8.0'
         version: 19.2.14

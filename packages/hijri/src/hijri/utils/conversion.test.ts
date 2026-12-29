@@ -1,4 +1,37 @@
 import { toGregorianDate, toHijriDate } from "./conversion.js";
+import { getDaysInMonth } from "./daysInMonth.js";
+
+describe("Umm al-Qura month starts from 1451 AH", () => {
+  // KACST gives Rabi I 1451 30 days, so Rabi II starts on 12 August 2029.
+  test("puts 11 August 2029 on 30 Rabi I 1451", () => {
+    expect(toHijriDate(new Date(2029, 7, 11))).toEqual({
+      year: 1451,
+      monthIndex: 2,
+      day: 30,
+    });
+  });
+
+  test("starts Rabi II 1451 on 12 August 2029", () => {
+    expect(toHijriDate(new Date(2029, 7, 12))).toEqual({
+      year: 1451,
+      monthIndex: 3,
+      day: 1,
+    });
+    expect(toGregorianDate({ year: 1451, monthIndex: 3, day: 1 })).toEqual(
+      new Date(2029, 7, 12),
+    );
+  });
+
+  test("gives Rabi I 1451 30 days", () => {
+    expect(getDaysInMonth(1451, 2)).toBe(30);
+  });
+
+  test("starts Shawwal 1500 on 20 August 2077", () => {
+    expect(toGregorianDate({ year: 1500, monthIndex: 9, day: 1 })).toEqual(
+      new Date(2077, 7, 20),
+    );
+  });
+});
 
 describe("toHijriDate", () => {
   describe("when the Gregorian date is outside converter range", () => {

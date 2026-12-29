@@ -42,13 +42,13 @@ import { DayPicker, enUS } from "@daypicker/hijri";
 
 ### Display a selected date
 
-When displaying a selected date outside the picker, use `getDateLib` to format it the same way as the calendar grid. For example, the grid shows August 11, 2029 as **1 Rabi II 1451**, while the browser’s Umm al-Qura calendar may show the same date as **30 Rabi I 1451**. Formatting with `getDateLib` keeps the displayed date consistent with the day the user selected.
+When displaying a selected date outside the picker, use `getDateLib` to format it the same way as the calendar grid. For example, the grid shows August 23, 1998 as **1 Jumada I 1419**, while the browser’s Umm al-Qura calendar may show the same date as **30 Rabi II 1419**. Formatting with `getDateLib` keeps the displayed date consistent with the day the user selected.
 
 ```tsx
 import { arSA, getDateLib } from "@daypicker/hijri";
 
 const dateLib = getDateLib({ locale: arSA, numerals: "arab" });
-const selectedDate = new Date(2029, 7, 11);
+const selectedDate = new Date(1998, 7, 23);
 const label = dateLib.format(selectedDate, "PPPP");
 ```
 

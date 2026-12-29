@@ -42,22 +42,22 @@ describe("Hijri DayPicker", () => {
   });
 
   test("uses the same Hijri date for the grid, its caption and its day buttons", () => {
-    // The first day of Rabi II in the converter's table. Some ICU versions
-    // put the same Gregorian date on the last day of Rabi I.
-    const month = new Date(2029, 7, 11);
+    // The first day of Jumada I in the published calendar. ICU puts the same
+    // Gregorian date on the last day of Rabi II.
+    const month = new Date(1998, 7, 23);
     const monthName = new Intl.DateTimeFormat("en-US", {
       calendar: "islamic-umalqura",
       month: "long",
-    }).format(new Date(2029, 7, 25));
+    }).format(new Date(1998, 8, 6));
 
     render(
       <DayPicker month={month} mode="single" locale={enUS} numerals="latn" />,
     );
 
-    expect(grid(`${monthName} 1451`)).toBeInTheDocument();
+    expect(grid(`${monthName} 1419`)).toBeInTheDocument();
     expect(
       screen.getByRole("button", {
-        name: `Saturday, ${monthName} 1, 1451 AH`,
+        name: `Sunday, ${monthName} 1, 1419 AH`,
       }),
     ).toHaveTextContent("1");
   });

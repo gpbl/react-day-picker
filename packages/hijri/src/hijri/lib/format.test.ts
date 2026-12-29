@@ -14,9 +14,9 @@ describe("hijri format", () => {
   });
 
   test("keeps localized date order and padding at a month boundary", () => {
-    const date = new Date(2029, 7, 11);
-    expect(format(date, "P", { locale: enUS })).toBe("4/1/1451 AH");
-    expect(format(date, "P", { locale: enGB })).toBe("01/04/1451 AH");
+    const date = new Date(1998, 7, 23);
+    expect(format(date, "P", { locale: enUS })).toBe("5/1/1419 AH");
+    expect(format(date, "P", { locale: enGB })).toBe("01/05/1419 AH");
   });
 
   test("formats day token in range", () => {
