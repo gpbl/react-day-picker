@@ -98,8 +98,10 @@ export function useCalendar(
 
   const today = props.today || dateLib.today();
 
+  const initialMonth = props.month || props.defaultMonth || today;
+
   const [firstMonth, setFirstMonth] = useControlledValue(
-    props.defaultMonth || today,
+    initialMonth,
     props.month || undefined,
   );
 
@@ -113,14 +115,7 @@ export function useCalendar(
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: change the initial month when the time zone changes.
   useEffect(() => {
-    const newValidDisplayedFirstMonth = getValidDisplayedFirstMonth(
-      props.month || props.defaultMonth || today,
-      props.numberOfMonths || 1,
-      navStart,
-      navEnd,
-      dateLib,
-    );
-    setFirstMonth(newValidDisplayedFirstMonth);
+    setFirstMonth(initialMonth);
   }, [props.timeZone]);
 
   /** The months displayed in the calendar. */
