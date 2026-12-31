@@ -111,7 +111,7 @@ export function DayPicker(initialProps: DayPickerProps) {
             })
           : undefined;
       const overrides =
-        props.dateLib && noonOverrides
+        props.dateLib && noonOverrides && !(props.dateLib instanceof DateLib)
           ? { ...noonOverrides, ...props.dateLib }
           : (props.dateLib ?? noonOverrides);
 

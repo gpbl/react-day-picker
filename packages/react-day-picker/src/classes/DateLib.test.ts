@@ -68,13 +68,50 @@ describe("DateLib overrides", () => {
     expect(endOfWeek).toHaveBeenCalledWith(date, dateLib.options);
   });
 
-  test("passes explicit options to the endOfWeek override", () => {
+  test("uses the requested week start without changing the default", () => {
+    const dateLib = new DateLib({ weekStartsOn: 1 });
+    const sunday = new Date(2024, 0, 14);
+    const options = { weekStartsOn: 0 } as const;
+
+    expect(dateLib.startOfWeek(sunday, options)).toEqual(sunday);
+    expect(dateLib.endOfWeek(sunday, options)).toEqual(
+      new Date(2024, 0, 20, 23, 59, 59, 999),
+    );
+    expect(dateLib.startOfWeek(sunday)).toEqual(new Date(2024, 0, 8));
+    expect(dateLib.endOfWeek(sunday)).toEqual(
+      new Date(2024, 0, 14, 23, 59, 59, 999),
+    );
+  });
+
+  test("keeps the innermost DateLib's week through multiple wrappers", () => {
+    const supplied = new DateLib({ weekStartsOn: 1 });
+    const wrapped = new DateLib({}, supplied);
+    const dateLib = new DateLib({ weekStartsOn: 0 }, wrapped);
+    const sunday = new Date(2024, 0, 14);
+
+    expect(dateLib.startOfWeek(sunday)).toEqual(new Date(2024, 0, 8));
+    expect(dateLib.endOfWeek(sunday)).toEqual(
+      new Date(2024, 0, 14, 23, 59, 59, 999),
+    );
+    expect(dateLib.startOfWeek(sunday, { weekStartsOn: 0 })).toEqual(sunday);
+    expect(dateLib.endOfWeek(sunday, { weekStartsOn: 0 })).toEqual(
+      new Date(2024, 0, 20, 23, 59, 59, 999),
+    );
+  });
+
+  test("passes explicit options to the week overrides", () => {
+    const startOfWeek = jest.fn((date: Date) => date);
     const endOfWeek = jest.fn((date: Date) => date);
-    const dateLib = new DateLib({ weekStartsOn: 1 }, { endOfWeek });
+    const dateLib = new DateLib(
+      { weekStartsOn: 1 },
+      { startOfWeek, endOfWeek },
+    );
     const date = new Date(2024, 0, 15);
 
+    dateLib.startOfWeek(date, { weekStartsOn: 0 });
     dateLib.endOfWeek(date, { weekStartsOn: 0 });
 
+    expect(startOfWeek).toHaveBeenCalledWith(date, { weekStartsOn: 0 });
     expect(endOfWeek).toHaveBeenCalledWith(date, { weekStartsOn: 0 });
   });
 });

@@ -34,6 +34,25 @@ test("render the navigation and month grids", () => {
   expect(grid()).toBeInTheDocument();
 });
 
+test("keeps the supplied DateLib's week when noonSafe is enabled", () => {
+  render(
+    <DayPicker
+      month={new Date(2024, 0, 15)}
+      noonSafe
+      timeZone="UTC"
+      dateLib={new DateLib({ weekStartsOn: 1 })}
+    />,
+  );
+
+  const headings = screen.getAllByRole("columnheader", { hidden: true });
+  expect(headings[0]).toHaveAccessibleName("Monday");
+  const weeks = grid().querySelectorAll("tbody tr");
+  expect(weeks).toHaveLength(5);
+  for (const week of weeks) {
+    expect(week.children).toHaveLength(7);
+  }
+});
+
 test("apply classnames and style according to props", () => {
   render(
     <DayPicker
