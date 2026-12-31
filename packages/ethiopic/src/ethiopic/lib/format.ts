@@ -106,8 +106,8 @@ function formatEthiopianDate(
  * - Month names ("LLLL") are Amharic by default and switch to Latin
  *   transliteration when the locale code starts with `en` or when
  *   `options.numerals === 'latn'`.
- * - Time parts such as `hh:mm a` are delegated to `Intl.DateTimeFormat` with the
- *   given locale.
+ * - Time formats such as `hh:mm a`, `H:mm` and `HH:mm` are delegated to
+ *   `Intl.DateTimeFormat` with the given locale.
  * - Digits are converted to Ethiopic (Geez) when `options.numerals === 'geez'`.
  */
 export function format(
@@ -117,9 +117,10 @@ export function format(
 ): string {
   const extendedOptions = options as DateLibOptions;
 
-  if (formatStr.includes("hh:mm") || formatStr.includes("a")) {
+  const is24HourTime = formatStr === "HH:mm" || formatStr === "H:mm";
+  if (is24HourTime || formatStr.includes("hh:mm") || formatStr.includes("a")) {
     return new Intl.DateTimeFormat(extendedOptions?.locale?.code ?? "en-US", {
-      hour: "numeric",
+      hour: formatStr === "HH:mm" ? "2-digit" : "numeric",
       minute: "numeric",
       hour12: formatStr.includes("a"),
     }).format(date);
