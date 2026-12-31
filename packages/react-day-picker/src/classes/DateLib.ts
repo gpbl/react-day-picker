@@ -431,12 +431,11 @@ export class DateLib {
    * @example dateLib.endOfWeek(date, { weekStartsOn: 1 })
    */
   endOfWeek = (date: Date, options?: EndOfWeekOptions<Date>): Date => {
+    const weekOptions =
+      this.overrides instanceof DateLib ? options : (options ?? this.options);
     return this.overrides?.endOfWeek
-      ? this.overrides.endOfWeek(
-          date,
-          options ?? this.overrides.options ?? this.options,
-        )
-      : endOfWeek(date, options ?? this.options);
+      ? this.overrides.endOfWeek(date, weekOptions)
+      : endOfWeek(date, weekOptions);
   };
 
   /**
@@ -700,12 +699,11 @@ export class DateLib {
    * @example dateLib.startOfWeek(date, { weekStartsOn: 1 })
    */
   startOfWeek = (date: Date, options?: StartOfWeekOptions): Date => {
+    const weekOptions =
+      this.overrides instanceof DateLib ? options : (options ?? this.options);
     return this.overrides?.startOfWeek
-      ? this.overrides.startOfWeek(
-          date,
-          options ?? this.overrides.options ?? this.options,
-        )
-      : startOfWeek(date, options ?? this.options);
+      ? this.overrides.startOfWeek(date, weekOptions)
+      : startOfWeek(date, weekOptions);
   };
 
   /**

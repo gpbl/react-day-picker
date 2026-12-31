@@ -83,9 +83,10 @@ describe("DateLib overrides", () => {
     );
   });
 
-  test("keeps the supplied DateLib's week unless the caller overrides it", () => {
+  test("keeps the innermost DateLib's week through multiple wrappers", () => {
     const supplied = new DateLib({ weekStartsOn: 1 });
-    const dateLib = new DateLib({ weekStartsOn: 0 }, supplied);
+    const wrapped = new DateLib({}, supplied);
+    const dateLib = new DateLib({ weekStartsOn: 0 }, wrapped);
     const sunday = new Date(2024, 0, 14);
 
     expect(dateLib.startOfWeek(sunday)).toEqual(new Date(2024, 0, 8));
