@@ -426,12 +426,17 @@ export class DateLib {
    * Returns the end of the week for the given date.
    *
    * @param date The original date.
+   * @param options Week options for this call. Defaults to the DateLib options.
    * @returns The end of the week.
+   * @example dateLib.endOfWeek(date, { weekStartsOn: 1 })
    */
   endOfWeek = (date: Date, options?: EndOfWeekOptions<Date>): Date => {
     return this.overrides?.endOfWeek
-      ? this.overrides.endOfWeek(date, options ?? this.options)
-      : endOfWeek(date, this.options);
+      ? this.overrides.endOfWeek(
+          date,
+          options ?? this.overrides.options ?? this.options,
+        )
+      : endOfWeek(date, options ?? this.options);
   };
 
   /**
@@ -690,12 +695,17 @@ export class DateLib {
    * Returns the start of the week for the given date.
    *
    * @param date The original date.
+   * @param options Week options for this call. Defaults to the DateLib options.
    * @returns The start of the week.
+   * @example dateLib.startOfWeek(date, { weekStartsOn: 1 })
    */
-  startOfWeek = (date: Date, _options?: StartOfWeekOptions): Date => {
+  startOfWeek = (date: Date, options?: StartOfWeekOptions): Date => {
     return this.overrides?.startOfWeek
-      ? this.overrides.startOfWeek(date, this.options)
-      : startOfWeek(date, this.options);
+      ? this.overrides.startOfWeek(
+          date,
+          options ?? this.overrides.options ?? this.options,
+        )
+      : startOfWeek(date, options ?? this.options);
   };
 
   /**
