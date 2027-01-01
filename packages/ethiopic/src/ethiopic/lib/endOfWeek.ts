@@ -11,7 +11,8 @@ import {
  * @returns {Date} The end of the week
  */
 export function endOfWeek(date: Date, options?: EndOfWeekOptions): Date {
-  const weekStartsOn = options?.weekStartsOn ?? 1; // Default to Monday (1)
+  const weekStartsOn =
+    options?.weekStartsOn ?? options?.locale?.options?.weekStartsOn ?? 1;
   const endOfWeek = endOfWeekFns(date, { weekStartsOn });
   return endOfWeek;
 }
