@@ -480,6 +480,11 @@ export function DayPicker(initialProps: DayPickerProps) {
                       style={styles?.[UI.Dropdowns]}
                     >
                       {(() => {
+                        // Earlier calendars must still fit before this one.
+                        const dropdownStart =
+                          navStart && monthOffset > 0
+                            ? dateLib.addMonths(navStart, monthOffset)
+                            : navStart;
                         const monthControl =
                           captionLayout === "dropdown" ||
                           captionLayout === "dropdown-months" ? (
@@ -494,7 +499,7 @@ export function DayPicker(initialProps: DayPickerProps) {
                               )}
                               options={getMonthOptions(
                                 calendarMonth.date,
-                                navStart,
+                                dropdownStart,
                                 navEnd,
                                 formatters,
                                 dateLib,
@@ -521,7 +526,7 @@ export function DayPicker(initialProps: DayPickerProps) {
                                 monthOffset,
                               )}
                               options={getYearOptions(
-                                navStart,
+                                dropdownStart,
                                 navEnd,
                                 formatters,
                                 dateLib,

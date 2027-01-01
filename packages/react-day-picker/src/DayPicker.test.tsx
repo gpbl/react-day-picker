@@ -8,7 +8,7 @@ import {
   nextButton,
   previousButton,
 } from "@/test/elements";
-import { act, fireEvent, render, screen } from "@/test/render";
+import { act, fireEvent, render, screen, within } from "@/test/render";
 import { setTestTime } from "@/test/setTestTime";
 import { user } from "@/test/user";
 import { DateLib, defaultLocale } from "./classes/DateLib";
@@ -889,6 +889,22 @@ describe("when using dropdowns with numberOfMonths > 1 (issue #2741)", () => {
       expect(grids[1]).toHaveAccessibleName("February 2025");
     });
   });
+});
+
+test("offers only reachable years in each reversed dropdown", () => {
+  render(
+    <DayPicker
+      captionLayout="dropdown-years"
+      numberOfMonths={2}
+      startMonth={new Date(2024, 11)}
+      defaultMonth={new Date(2024, 11)}
+      endMonth={new Date(2026, 11)}
+      reverseMonths
+    />,
+  );
+  const [january, december] = screen.getAllByRole("combobox");
+  expect(within(january).queryByRole("option", { name: "2024" })).toBeNull();
+  expect(within(december).getByRole("option", { name: "2024" })).toBeEnabled();
 });
 
 describe("when using reversed dropdowns with numberOfMonths > 1 (issue #2741)", () => {
