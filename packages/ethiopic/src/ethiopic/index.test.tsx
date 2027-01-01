@@ -44,7 +44,14 @@ describe("Ethiopic DayPicker", () => {
   });
 
   test("moves focus to Sunday when pressing End", async () => {
-    render(<DayPicker mode="single" locale={enUS} numerals="latn" />);
+    render(
+      <DayPicker
+        mode="single"
+        locale={enUS}
+        numerals="latn"
+        weekStartsOn={1}
+      />,
+    );
     const monday = screen.getByRole("button", {
       name: "Monday, Tahsas 14, 2017",
     });

@@ -1,3 +1,5 @@
+import { enUS } from "../../locale/en-US.js";
+
 import { startOfWeek } from "./startOfWeek";
 
 describe("startOfWeek", () => {
@@ -35,4 +37,16 @@ describe("startOfWeek", () => {
     const expected = new Date(2024, 0, 1); // Should return Monday, January 1, 2024
     expect(result.toISOString()).toBe(expected.toISOString());
   });
+});
+
+test("uses the locale week start", () => {
+  expect(startOfWeek(new Date(2023, 8, 17), { locale: enUS })).toEqual(
+    new Date(2023, 8, 17),
+  );
+});
+
+test("prefers an explicit week start over the locale", () => {
+  expect(
+    startOfWeek(new Date(2023, 8, 17), { locale: enUS, weekStartsOn: 1 }),
+  ).toEqual(new Date(2023, 8, 11));
 });

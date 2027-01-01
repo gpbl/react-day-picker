@@ -11,6 +11,7 @@ import {
  * @returns {Date} The start of the week
  */
 export function startOfWeek(date: Date, options?: StartOfWeekOptions): Date {
-  const weekStartsOn = options?.weekStartsOn ?? 1; // Default to Monday (1)
+  const weekStartsOn =
+    options?.weekStartsOn ?? options?.locale?.options?.weekStartsOn ?? 1;
   return startOfWeekFns(date, { weekStartsOn: weekStartsOn });
 }

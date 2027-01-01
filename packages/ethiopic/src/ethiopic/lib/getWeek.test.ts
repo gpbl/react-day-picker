@@ -1,3 +1,5 @@
+import { enUS } from "../../locale/en-US.js";
+
 import { toGregorianDate } from "../utils";
 
 import { getWeek } from "./getWeek";
@@ -56,4 +58,14 @@ describe("getWeek", () => {
     }); // Greg: Feb 23, 2024
     expect(getWeek(midYear)).toBe(24);
   });
+});
+
+test("uses the locale week start", () => {
+  expect(getWeek(new Date(2023, 8, 17), { locale: enUS })).toEqual(2);
+});
+
+test("prefers an explicit week start over the locale", () => {
+  expect(
+    getWeek(new Date(2023, 8, 17), { locale: enUS, weekStartsOn: 1 }),
+  ).toEqual(1);
 });

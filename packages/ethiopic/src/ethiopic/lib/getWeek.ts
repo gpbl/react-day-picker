@@ -13,7 +13,8 @@ import { startOfWeek } from "./startOfWeek.js";
  * @returns {number} The week number
  */
 export function getWeek(date: Date, options?: GetWeekOptions): number {
-  const weekStartsOn = options?.weekStartsOn ?? 1; // Default to Monday (1)
+  const weekStartsOn =
+    options?.weekStartsOn ?? options?.locale?.options?.weekStartsOn ?? 1;
   const etDate = toEthiopicDate(date);
   const currentWeekStart = startOfWeek(date, { weekStartsOn });
 

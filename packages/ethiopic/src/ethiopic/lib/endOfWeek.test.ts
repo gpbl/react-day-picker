@@ -1,3 +1,5 @@
+import { enUS } from "../../locale/en-US.js";
+
 import { endOfWeek } from "./endOfWeek";
 
 describe("endOfWeek", () => {
@@ -20,4 +22,16 @@ describe("endOfWeek", () => {
     expect(result.getDay()).toBe(6); // Saturday is 6
     expect(result.getDate()).toBe(23); // Saturday, March 23, 2024
   });
+});
+
+test("uses the locale week start", () => {
+  expect(endOfWeek(new Date(2023, 8, 17), { locale: enUS })).toEqual(
+    new Date(2023, 8, 23, 23, 59, 59, 999),
+  );
+});
+
+test("prefers an explicit week start over the locale", () => {
+  expect(
+    endOfWeek(new Date(2023, 8, 17), { locale: enUS, weekStartsOn: 1 }),
+  ).toEqual(new Date(2023, 8, 17, 23, 59, 59, 999));
 });
