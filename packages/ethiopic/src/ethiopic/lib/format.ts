@@ -106,8 +106,9 @@ function formatEthiopianDate(
  * - Month names ("LLLL") are Amharic by default and switch to Latin
  *   transliteration when the locale code starts with `en` or when
  *   `options.numerals === 'latn'`.
- * - Time parts such as `hh:mm a` are delegated to `Intl.DateTimeFormat` with the
- *   given locale.
+ * - Time formats such as `hh:mm a`, `H:mm` and `HH:mm` are delegated to
+ *   `Intl.DateTimeFormat` with the given locale. The standalone 24-hour
+ *   formats also use the configured time zone.
  * - Digits are converted to Ethiopic (Geez) when `options.numerals === 'geez'`.
  */
 export function format(
@@ -117,11 +118,18 @@ export function format(
 ): string {
   const extendedOptions = options as DateLibOptions;
 
-  if (formatStr.includes("hh:mm") || formatStr.includes("a")) {
+  const is24HourTime = formatStr === "HH:mm" || formatStr === "H:mm";
+  if (is24HourTime || formatStr.includes("hh:mm") || formatStr.includes("a")) {
+    const timeZone = is24HourTime ? extendedOptions?.timeZone : undefined;
+    // Intl expects a signed offset such as +02:00 for DayPicker's UTC+2.
+    const offset = timeZone?.match(/^UTC([+-])(\d{1,2})(?::?(\d{2}))?$/);
     return new Intl.DateTimeFormat(extendedOptions?.locale?.code ?? "en-US", {
-      hour: "numeric",
+      hour: formatStr === "HH:mm" ? "2-digit" : "numeric",
       minute: "numeric",
       hour12: formatStr.includes("a"),
+      timeZone: offset
+        ? `${offset[1]}${offset[2].padStart(2, "0")}:${offset[3] ?? "00"}`
+        : timeZone,
     }).format(date);
   }
 

@@ -24,6 +24,8 @@ describe("format", () => {
     const date = toGregorianDate({ year: 2016, month: 7, day: 6 });
     date.setHours(14, 30);
     expect(format(date, "hh:mm a")).toBe("2:30 PM");
+    expect(format(date, "HH:mm")).toBe("14:30");
+    expect(format(date, "H:mm")).toBe("14:30");
   });
 
   test("should format full date with Ethiopian day names", () => {
