@@ -816,7 +816,7 @@ export function DayPicker(initialProps: DayPickerProps) {
             );
           })}
         </components.Months>
-        {props.footer && (
+        {(props.footer || props.footer === 0) && (
           <components.Footer
             className={classNames[UI.Footer]}
             style={styles?.[UI.Footer]}

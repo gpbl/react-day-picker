@@ -34,6 +34,20 @@ test("render the navigation and month grids", () => {
   expect(grid()).toBeInTheDocument();
 });
 
+test("keep a zero count in the footer live region", () => {
+  const { rerender } = render(<DayPicker footer={1} />);
+  const footer = screen.getByText("1", { selector: '[role="status"]' });
+
+  rerender(<DayPicker footer={0} />);
+
+  expect(footer).toBeInTheDocument();
+  expect(footer).toHaveTextContent("0");
+  expect(footer).toHaveAttribute("aria-live", "polite");
+
+  rerender(<DayPicker footer={false} />);
+  expect(footer).not.toBeInTheDocument();
+});
+
 test("apply classnames and style according to props", () => {
   render(
     <DayPicker
